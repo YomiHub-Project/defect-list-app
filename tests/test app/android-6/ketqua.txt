@@ -1,0 +1,54 @@
+# Mục nào từng trượt vì lỗi kịch bản thì được chạy lại; dòng sau cùng của mỗi mục là kết quả chính thức.
+PASS Mở ứng dụng 
+PASS Không xóa dự án cuối cùng 
+PASS Thêm dự án 
+PASS Đổi tên dự án 
+PASS Thêm khu vực 
+PASS Bản nháp còn sau khi tắt hẳn ứng dụng 
+PASS Thêm 3 lỗi, bỏ dòng trống 
+PASS Không văng (partA) 
+PASS Mở chi tiết lỗi 
+PASS Chọn Tái kiểm đạt thì ngày là hôm nay 
+PASS Chọn ảnh từ máy 
+PASS Chụp bằng camera hệ thống 1 -> 2 ảnh
+PASS Không văng (partB) 
+PASS Đọc bản sao lưu, hỏi xác nhận
+PASS Khôi phục xong, có bản dữ liệu cũ 
+PASS Thống kê: 12 lỗi, 12 có ảnh, 50%
+PASS Tìm theo mã lỗi 
+FAIL Ký tự đặc biệt hiện nguyên văn 
+PASS Không văng (partC) 
+PASS Xuất pdf Dung lượng: 481.2 KB
+PASS Xuất xlsx Dung lượng: 990.5 KB
+PASS Xuất html Dung lượng: 2.3 MB
+PASS Xuất zip Dung lượng: 2.9 MB
+PASS Mở bảng chia sẻ hệ thống
+PASS Mở trình in hệ thống
+PASS Không văng (partD) 
+PASS Lưu bản sao lưu ra máy ls: Unknown option '-t'. Aborting.
+FAIL Kịch bản partE FileNotFoundError(2, 'No such file or directory')
+PASS Không văng (partE) 
+PASS Tệp 20 MB: vẫn hỏi xác nhận sau khi xoay máy 
+PASS Xoay máy khi khôi phục: dữ liệu mới vào đủ 187 ảnh Ảnh đã lưu: 187 tệp  ·  14.9 MB
+PASS Không văng (partG) 
+PASS Đọc bản sao lưu, hỏi xác nhận
+PASS Khôi phục xong, có bản dữ liệu cũ 
+PASS Thống kê: 12 lỗi, 12 có ảnh, 50%
+PASS Tìm theo mã lỗi 
+PASS Ký tự đặc biệt hiện nguyên văn 
+PASS Không văng (partC) 
+PASS Lưu bản sao lưu ra máy Defect-list-backup-2026-12-23.json
+PASS Bản sao lưu trùng khớp bản đã khôi phục (cả ảnh) 
+PASS Màn hình Cài đặt: phiên bản, dung lượng ảnh 
+PASS Kiểm tra cập nhật có trả lời Bạn đang dùng phiên bản mới nhất (0
+PASS Không văng (partE) 
+PASS Không văng (partF) 
+PASS Đọc bản sao lưu, hỏi xác nhận
+PASS Khôi phục xong, có bản dữ liệu cũ 
+PASS Thống kê: 12 lỗi, 12 có ảnh, 50%
+PASS Tìm theo mã lỗi 
+PASS Ký tự đặc biệt hiện nguyên văn 
+PASS Không văng (partC) 
+PASS Xóa lỗi có xác nhận 
+PASS Mã đã xóa không dùng lại (lỗi mới là DF015) 
+PASS Không văng (partF) 

@@ -99,6 +99,29 @@ Thử ngày 2026-12-23 trên đúng các tệp phát hành, bằng dữ liệu g
 | Thêm khu vực | Đạt | Đạt | Đạt |
 | Bản nháp còn sau khi tắt hẳn ứng dụng | Đạt | Đạt | Đạt |
 | Thêm 3 lỗi, bỏ dòng trống | Đạt | Đạt | Đạt |
+| Mở chi tiết lỗi | Đạt | Đạt | Đạt |
+| Chọn Tái kiểm đạt thì ngày là hôm nay | Đạt | Đạt | Đạt |
+| Chọn ảnh từ máy | Đạt | Đạt | Đạt |
+| Chụp bằng camera hệ thống | Đạt | Đạt | Chưa thử |
+| Đọc bản sao lưu, hỏi xác nhận | Đạt | Đạt | Đạt |
+| Khôi phục xong, có bản dữ liệu cũ | Đạt | Đạt | Đạt |
+| Thống kê: 12 lỗi, 12 có ảnh, 50% | Đạt | Đạt | Đạt |
+| Tìm theo mã lỗi | Đạt | Đạt | Đạt |
+| Ký tự đặc biệt hiện nguyên văn | Đạt | Đạt | Đạt |
+| Xuất pdf | Đạt | Đạt | Đạt |
+| Xuất xlsx | Đạt | Đạt | Đạt |
+| Xuất html | Đạt | Đạt | Đạt |
+| Xuất zip | Đạt | Đạt | Đạt |
+| Mở bảng chia sẻ hệ thống | Đạt | Đạt | Đạt |
+| Mở trình in hệ thống | Đạt | Đạt | Đạt |
+| Lưu bản sao lưu ra máy | Đạt | Đạt | Đạt |
+| Tệp 20 MB: vẫn hỏi xác nhận sau khi xoay máy | Đạt | Đạt | Đạt |
+| Xoay máy khi khôi phục: dữ liệu mới vào đủ 187 ảnh | Đạt | Đạt | Đạt |
+| Bản sao lưu trùng khớp bản đã khôi phục (cả ảnh) | Đạt | Đạt | Đạt |
+| Màn hình Cài đặt: phiên bản, dung lượng ảnh | Đạt | Đạt | Đạt |
+| Kiểm tra cập nhật có trả lời | Đạt | Đạt | Đạt |
+| Xóa lỗi có xác nhận | Đạt | Đạt | Đạt |
+| Mã đã xóa không dùng lại (lỗi mới là DF015) | Đạt | Đạt | Đạt |
 | Không văng trong suốt lượt thử | Đạt | Đạt | Đạt |
 
 **Khác**
