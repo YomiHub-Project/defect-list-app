@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yomi-Defect List App</string>
+    <string name="app_subtitle">Kiểm tra hiện trường</string>
+    <string name="settings_title">Cài đặt ứng dụng</string>
+    <string name="footer_note">Ảnh và dữ liệu lưu trên thiết bị này. Hãy sao lưu định kỳ.</string>
+</resources>

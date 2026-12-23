@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/header_bg</item>
+        <item name="android:colorPrimaryDark">@color/header_bg</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:statusBarColor">@color/header_bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:alertDialogTheme">@style/AppDialogTheme</item>
+    </style>
+
+    <style name="PhotoTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/photo_bg</item>
+        <item name="android:colorPrimaryDark">@color/photo_bg</item>
+        <item name="android:colorAccent">@color/mark_bg</item>
+        <item name="android:windowBackground">@color/photo_bg</item>
+        <item name="android:statusBarColor">@color/photo_bg</item>
+        <item name="android:navigationBarColor">@color/photo_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="AppDialogTheme" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/primary</item>
+    </style>
+</resources>
