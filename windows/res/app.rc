@@ -1,0 +1,115 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+#ifndef VER_STR
+#define VER_STR "0.0.1"
+#define VER_NUM 0,0,1,0
+#endif
+IDI_APP ICON "app.ico"
+1 RT_MANIFEST "app.manifest"
+LANGUAGE LANG_VIETNAMESE, SUBLANG_DEFAULT
+IDR_MENU MENU
+BEGIN
+  POPUP "&Tệp"
+  BEGIN
+    MENUITEM "&Lưu ngay\tCtrl+S", IDM_SAVE
+    MENUITEM SEPARATOR
+    MENUITEM "&Xuất báo cáo…\tCtrl+E", IDM_EXPORT
+    MENUITEM "&In…\tCtrl+P", IDM_PRINT
+    MENUITEM SEPARATOR
+    MENUITEM "&Sao lưu (JSON)…", IDM_BACKUP
+    MENUITEM "&Khôi phục từ bản sao lưu…", IDM_RESTORE
+    MENUITEM SEPARATOR
+    MENUITEM "T&hoát", IDM_EXIT
+  END
+  POPUP "&Dự án"
+  BEGIN
+    MENUITEM "&Thêm dự án…", IDM_PROJECT_NEW
+    MENUITEM "Đổ&i tên dự án…", IDM_PROJECT_RENAME
+    MENUITEM "&Xóa dự án…", IDM_PROJECT_DELETE
+    MENUITEM SEPARATOR
+    MENUITEM "Thêm &khu vực…", IDM_ROOM_NEW
+    MENUITEM "Đổi t&ên khu vực…", IDM_ROOM_RENAME
+    MENUITEM "Xóa kh&u vực…", IDM_ROOM_DELETE
+  END
+  POPUP "&Lỗi"
+  BEGIN
+    MENUITEM "&Tìm\tCtrl+F", IDM_FIND
+    MENUITEM "Chọn ảnh &hiện trạng…", IDM_PHOTO_BEFORE
+    MENUITEM "Chọn ảnh tái &kiểm…", IDM_PHOTO_AFTER
+    MENUITEM SEPARATOR
+    MENUITEM "&Xóa lỗi…\tDelete", IDM_ITEM_DELETE
+  END
+  MENUITEM "&Cài Đặt Ứng Dụng", IDM_SETTINGS
+END
+IDR_ACCEL ACCELERATORS
+BEGIN
+  "S", IDM_SAVE, VIRTKEY, CONTROL
+  "E", IDM_EXPORT, VIRTKEY, CONTROL
+  "P", IDM_PRINT, VIRTKEY, CONTROL
+  "F", IDM_FIND, VIRTKEY, CONTROL
+END
+IDD_INPUT DIALOGEX 0, 0, 240, 62
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+FONT 9, "Segoe UI"
+BEGIN
+  EDITTEXT IDC_VALUE, 10, 12, 220, 14, ES_AUTOHSCROLL
+  DEFPUSHBUTTON "Đồng ý", IDOK, 122, 38, 52, 16
+  PUSHBUTTON "Hủy", IDCANCEL, 178, 38, 52, 16
+END
+IDD_EXPORT DIALOGEX 0, 0, 240, 104
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Xuất báo cáo"
+FONT 9, "Segoe UI"
+BEGIN
+  LTEXT "Phạm vi", -1, 10, 10, 220, 10
+  COMBOBOX IDC_SCOPE, 10, 21, 220, 100, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+  LTEXT "Định dạng", IDC_FORMAT_LABEL, 10, 42, 220, 10
+  COMBOBOX IDC_FORMAT, 10, 53, 220, 100, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+  DEFPUSHBUTTON "Xuất…", IDOK, 106, 80, 68, 16
+  PUSHBUTTON "Hủy", IDCANCEL, 178, 80, 52, 16
+END
+IDD_SETTINGS DIALOGEX 0, 0, 320, 206
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Cài Đặt Ứng Dụng"
+FONT 9, "Segoe UI"
+BEGIN
+  ICON IDI_APP, -1, 12, 10, 21, 20
+  LTEXT "", IDC_VERSION, 44, 12, 264, 10
+  LTEXT "Ghi lỗi kiểm tra công trình. Hoạt động không cần mạng.", -1, 44, 23, 264, 10
+  GROUPBOX "Dữ liệu trên máy này", -1, 10, 40, 300, 52
+  EDITTEXT IDC_DATADIR, 18, 53, 284, 12, ES_READONLY | ES_AUTOHSCROLL
+  LTEXT "", IDC_PHOTOSIZE, 18, 74, 150, 10
+  PUSHBUTTON "Mở thư mục dữ liệu", IDC_OPENDATA, 214, 70, 88, 16
+  GROUPBOX "Cập nhật ứng dụng", -1, 10, 98, 300, 80
+  LTEXT "Chỉ dùng mạng khi bạn bấm kiểm tra.", IDC_UPDATE, 18, 111, 284, 36
+  PUSHBUTTON "Kiểm tra cập nhật", IDC_CHECK, 18, 154, 72, 16
+  PUSHBUTTON "Tải bản cập nhật", IDC_DOWNLOAD, 94, 154, 68, 16
+  PUSHBUTTON "Cài bản cập nhật", IDC_INSTALL, 166, 154, 76, 16
+  PUSHBUTTON "Trang tải", IDC_RELEASES, 246, 154, 56, 16
+  DEFPUSHBUTTON "Đóng", IDOK, 258, 184, 52, 16
+END
+1 VERSIONINFO
+FILEVERSION VER_NUM
+PRODUCTVERSION VER_NUM
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "042A04B0"
+    BEGIN
+      VALUE "CompanyName", "Yomi-Project"
+      VALUE "FileDescription", "Yomi-Defect List App"
+      VALUE "FileVersion", VER_STR
+      VALUE "InternalName", "YomiDefectList"
+      VALUE "OriginalFilename", "YomiDefectList.exe"
+      VALUE "ProductName", "Yomi-Defect List App"
+      VALUE "ProductVersion", VER_STR
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x042A, 1200
+  END
+END
