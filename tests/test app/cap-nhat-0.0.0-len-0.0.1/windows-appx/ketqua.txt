@@ -1,0 +1,6 @@
+PASS Đang chạy bản 0.0.0 
+PASS Nút kiểm tra thấy bản 0.0.1 Có phiên bản mới 0.0.1. Bấm “Tải bản cập nhật” để tải.
+PASS Tải xong, SHA-256 khớp Đã tải và kiểm tra SHA-256 xong. Bấm nút bên dưới để tiếp tục.
+PASS Đúng gói cho dạng cài đang dùng Yomi-Defect-List-App-0.0.1-windows.appxbundle
+PASS Hỏi trước khi đóng để cài 
+PASS Ứng dụng tự đóng, dữ liệu đã lưu 

@@ -7,6 +7,7 @@
 | 1 | Trung bình | Bản web chưa mở được khi mất mạng và chưa xin quyền lưu trữ bền vững. Cần dùng offline thì dùng bản Android hoặc Windows. |
 | 2 | Thấp | Bản web chưa đổi tên, xóa được dự án; thanh tiến độ của bản web đo tỷ lệ lỗi có ảnh. Hai bản native đã có. |
 | 3 | Chưa kiểm thử | Windows 7 thật và máy ARM64: mới kiểm tra được thư viện và phiên bản hệ con của tệp exe. |
+| 4 | Trung bình | Android 6: nút tải bản cập nhật báo lỗi TLS vì máy thiếu chứng chỉ gốc ISRG Root X1 mà máy chủ tải tệp của GitHub đang dùng. Các tính năng khác không bị ảnh hưởng. Cách tránh: chép APK từ máy khác rồi cài đè. Hướng sửa: kèm chứng chỉ gốc này trong APK, chỉ dùng cho việc tải cập nhật. |
 
 ## Đã sửa ngày 2026-12-23
 
@@ -41,3 +42,4 @@
 - Ô nhập nhiều dòng của Windows không gửi `EN_CHANGE` khi nhận `WM_SETTEXT`; dùng `EM_REPLACESEL` để giống gõ thật.
 - Android 6: mục Downloads trong trình chọn tệp không thấy tệp chép bằng `adb push`; vào Internal storage › Download.
 - Chạy nhiều máy ảo cùng lúc với việc dựng ứng dụng làm máy ảo quá chậm và bài thử trượt oan.
+- Thử nút cập nhật bằng Release thật trên từng đời Android. Kiểm tra bản mới và tải tệp đi qua hai máy chủ dùng chứng chỉ khác nhau, nên kiểm tra được chưa chắc đã tải được.

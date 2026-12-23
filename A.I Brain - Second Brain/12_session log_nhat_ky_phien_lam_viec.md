@@ -10,6 +10,13 @@ Thêm mục mới lên đầu, theo mẫu:
 - Còn lại:
 ```
 
+## 2026-12-23: Phát hành 0.0.1 và thử nút cập nhật
+
+- Yêu cầu: tạo Release 0.0.1, thử cập nhật trong ứng dụng.
+- Đã làm: tạo Release v0.0.1 với 7 tệp; thử nút cập nhật từ bản 0.0.0 (chỉ dựng để thử); thêm ảnh, video, kịch bản. Không đổi code ứng dụng.
+- Kiểm tra: tệp tải về từ Release khớp SHA-256. Cập nhật đạt trên Windows (setup, portable, appx) và Android 14; bảng đầy đủ ở tệp 05.
+- Còn lại: trên Android 6, nút tải báo lỗi TLS (tệp 04).
+
 ## 2026-12-23: Thêm giấy phép GPL-3.0
 
 - Yêu cầu: lấy giấy phép theo kho Applied-Astrology-T-Vi-.

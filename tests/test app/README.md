@@ -70,6 +70,18 @@ Thử ngày 2026-12-23 trên đúng các tệp phát hành, bằng dữ liệu g
 | Mã đã xóa không dùng lại (lỗi mới là DF015) | Đạt | Đạt | Đạt |
 | Không văng trong suốt lượt thử | Đạt | Đạt | Đạt |
 
+**Nút cập nhật: bản thử 0.0.0 lên Release 0.0.1 thật**
+
+| Mục | setup.exe | Portable x64 | .appxbundle | Android 14 | Note 9 | Android 6 |
+|---|---|---|---|---|---|---|
+| Thấy bản 0.0.1 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
+| Tải đúng gói, SHA-256 khớp | Đạt | Đạt | Đạt | Đạt | Đạt | **Lỗi TLS** |
+| Cài từ trong ứng dụng, lên 0.0.1 | Đạt | Không có (chép thư mục `data` sang bản mới) | Đạt | Đạt | Chưa thử | Không tới được |
+| Dữ liệu còn nguyên trên bản 0.0.1 | Đạt | Đạt | Đạt | Đạt | Đạt (cài đè bằng adb) | Đạt (cài đè bằng adb) |
+| Bản 0.0.1 báo đã mới nhất | Chưa thử | Đạt | Chưa thử | Đạt | Đạt | Đạt |
+
+Lỗi trên Android 6: máy chủ tải tệp của GitHub dùng chứng chỉ gốc ISRG Root X1, Android 6 không có sẵn chứng chỉ này. Dữ liệu không bị ảnh hưởng. Cách tránh: tải APK trên máy khác rồi chép sang và cài đè. Trên Note 9 không cài từ trong ứng dụng vì phải đổi cài đặt bảo mật của máy. Bản 0.0.0 chỉ dựng để thử, không phát hành.
+
 **Khác**
 
 | Mục | Kết quả |
@@ -86,5 +98,6 @@ Thử ngày 2026-12-23 trên đúng các tệp phát hành, bằng dữ liệu g
 
 - `windows-…/`: ảnh từng bước và `quy_trinh.mp4`. Hộp chọn tệp và đường dẫn có tên tài khoản đã được che. `windows-appxbundle/04_xem_anh.png` là khung hình lấy từ video, vì ảnh chụp ban đầu ra trước khi cửa sổ vẽ xong.
 - `android-6/`, `android-14/`, `note9-android-10/`: ảnh và video từng phần. Video chỉ giữ khung hình của ứng dụng; trình chọn tệp, camera, bảng chia sẻ và trình in đã được cắt bỏ, thanh thông báo đã được che. Vì vậy các bước đó chỉ có trong `ketqua.txt`.
+- `cap-nhat-0.0.0-len-0.0.1/`: ảnh, video và kết quả thử nút cập nhật. Đường dẫn có tên tài khoản đã được che.
 - `bao-cao-mau/`: báo cáo PDF, Excel, HTML, ZIP do bản Windows xuất ra.
 - `kich-ban/`: kịch bản đã dùng. `partA` đến `partG` ứng với các video cùng tên.

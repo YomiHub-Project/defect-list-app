@@ -1,0 +1,6 @@
+PASS Đang chạy bản 0.0.0 
+PASS Nút kiểm tra thấy bản 0.0.1 Có phiên bản mới 0.0.1. Bấm “Tải bản cập nhật” để tải.
+PASS Tải xong, SHA-256 khớp Đã tải và kiểm tra SHA-256 xong. Bấm nút bên dưới để tiếp tục.
+PASS Đúng gói cho dạng cài đang dùng Yomi-Defect-List-App-0.0.1-portable-x64.zip
+PASS Portable: bản 0.0.1 mở được dữ liệu của bản 0.0.0 
+PASS Bản 0.0.1 báo đã mới nhất Bạn đang dùng bản mới nhất (0.0.1).

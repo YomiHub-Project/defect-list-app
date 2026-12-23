@@ -1,0 +1,3 @@
+Android 14: PASS thấy 0.0.1 | PASS tải, SHA-256 khớp | PASS giải thích trước khi xin quyền | PASS còn nút Cài đặt sau khi cho phép | PASS trình cài đặt hỏi cập nhật | PASS lên 0.0.1 | PASS dữ liệu còn nguyên | PASS báo đã mới nhất
+Note 9 (Android 10): PASS thấy 0.0.1 | PASS tải, SHA-256 khớp | PASS giải thích trước khi xin quyền | KHÔNG THỬ cài qua ứng dụng (cần đổi cài đặt bảo mật của máy) | PASS cài đè APK qua adb, dữ liệu còn nguyên | PASS báo đã mới nhất
+Android 6: PASS thấy 0.0.1 | FAIL tải: "Lỗi kết nối bảo mật (TLS/SSL) khi tải cập nhật." | PASS cài đè APK qua adb, dữ liệu còn nguyên | PASS báo đã mới nhất

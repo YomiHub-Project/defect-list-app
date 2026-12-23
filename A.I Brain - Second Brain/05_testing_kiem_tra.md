@@ -91,6 +91,18 @@ Thử ngày 2026-12-23 trên đúng các tệp phát hành, bằng dữ liệu g
 | Mã đã xóa không dùng lại (lỗi mới là DF015) | Đạt | Đạt | Đạt |
 | Không văng trong suốt lượt thử | Đạt | Đạt | Đạt |
 
+**Nút cập nhật: bản thử 0.0.0 lên Release 0.0.1 thật**
+
+| Mục | setup.exe | Portable x64 | .appxbundle | Android 14 | Note 9 | Android 6 |
+|---|---|---|---|---|---|---|
+| Thấy bản 0.0.1 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
+| Tải đúng gói, SHA-256 khớp | Đạt | Đạt | Đạt | Đạt | Đạt | **Lỗi TLS** |
+| Cài từ trong ứng dụng, lên 0.0.1 | Đạt | Không có (chép thư mục `data` sang bản mới) | Đạt | Đạt | Chưa thử | Không tới được |
+| Dữ liệu còn nguyên trên bản 0.0.1 | Đạt | Đạt | Đạt | Đạt | Đạt (cài đè bằng adb) | Đạt (cài đè bằng adb) |
+| Bản 0.0.1 báo đã mới nhất | Chưa thử | Đạt | Chưa thử | Đạt | Đạt | Đạt |
+
+Lỗi trên Android 6: máy chủ tải tệp của GitHub dùng chứng chỉ gốc ISRG Root X1, Android 6 không có sẵn chứng chỉ này. Dữ liệu không bị ảnh hưởng. Cách tránh: tải APK trên máy khác rồi chép sang và cài đè. Trên Note 9 không cài từ trong ứng dụng vì phải đổi cài đặt bảo mật của máy. Bản 0.0.0 chỉ dựng để thử, không phát hành.
+
 **Khác**
 
 | Mục | Kết quả |
