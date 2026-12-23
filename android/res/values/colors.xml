@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="header_bg">#152F3A</color>
+    <color name="header_subtitle">#B8D0D4</color>
+    <color name="mark_bg">#12A28E</color>
+    <color name="primary">#087F72</color>
+    <color name="primary_dark">#06665C</color>
+    <color name="soft_teal_bg">#E0F3F0</color>
+    <color name="soft_teal_text">#08776C</color>
+    <color name="bg">#EDF2F3</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#17323D</color>
+    <color name="muted">#667A82</color>
+    <color name="eyebrow">#58707A</color>
+    <color name="line">#DAE3E6</color>
+    <color name="input_line">#CDDADD</color>
+    <color name="tag_bg">#EAF0F2</color>
+    <color name="tag_text">#526D76</color>
+    <color name="progress_track">#D6E2E3</color>
+    <color name="progress_fill">#0C9B88</color>
+    <color name="danger">#B04441</color>
+    <color name="danger_bg">#FDE8E8</color>
+    <color name="danger_border">#E5A9A7</color>
+    <color name="warn_bg">#FFF4E0</color>
+    <color name="warn_border">#E8C07A</color>
+    <color name="warn_text">#7A4800</color>
+    <color name="photo_bg">#102630</color>
+
+    <color name="status_pending_bg">#FFF1DC</color>
+    <color name="status_pending_fg">#9B5B0B</color>
+    <color name="status_done_bg">#E0F3F0</color>
+    <color name="status_done_fg">#087F72</color>
+    <color name="status_pass_bg">#DBF4E9</color>
+    <color name="status_pass_fg">#116B43</color>
+    <color name="status_fail_bg">#FDE8E8</color>
+    <color name="status_fail_fg">#B04441</color>
+    <color name="icon_background">#FFFFFF</color>
+</resources>
