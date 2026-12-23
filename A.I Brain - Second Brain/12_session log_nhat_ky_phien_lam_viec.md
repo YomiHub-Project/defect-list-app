@@ -10,6 +10,13 @@ Thêm mục mới lên đầu, theo mẫu:
 - Còn lại:
 ```
 
+## 2026-12-23: Lưu cách viết README
+
+- Yêu cầu: lưu cách viết README theo mẫu Standard vào A.I Brain.
+- Đã làm: thêm tệp 17; bổ sung mục lục tệp 00 và quy tắc ở tệp 07. Không đổi code ứng dụng.
+- Kiểm tra: bố cục trong tệp 17 khớp với README hiện tại.
+- Còn lại: không có.
+
 ## 2026-12-23: Viết lại README theo mẫu Standard cho bản 0.0.1
 
 - Yêu cầu: viết lại README theo mẫu Standard của The Documentation Compendium.

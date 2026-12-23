@@ -5,6 +5,7 @@
 1. Lưu toàn bộ tính năng và thiết lập vào thư mục này (2026-12-23).
 2. Mỗi lần cập nhật đều phải đọc các tệp trong thư mục này trước (2026-12-23).
 3. Đẩy thẳng lên nhánh `main` trên GitHub sau mỗi lần cập nhật; chỉ làm khác khi người dùng yêu cầu khác (2026-12-23).
+4. README trên GitHub viết theo mẫu Standard của The Documentation Compendium; cách viết ở tệp 17 (2026-12-23).
 
 ## Rút ra từ README và code hiện tại
 

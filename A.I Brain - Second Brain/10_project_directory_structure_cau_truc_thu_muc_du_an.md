@@ -20,7 +20,7 @@ defect-list-app/
 ├── CLAUDE.md       Quy tắc cho Claude Code
 ├── AGENTS.md       Quy tắc cho các công cụ A.I khác
 └── A.I Brain - Second Brain/
-    ├── 00 … 16     Tài liệu dự án (mục lục ở tệp 00)
+    ├── 00 … 17     Tài liệu dự án (mục lục ở tệp 00)
     └── desktop.ini Tệp của Google Drive trên Windows, app không dùng
 ```
 

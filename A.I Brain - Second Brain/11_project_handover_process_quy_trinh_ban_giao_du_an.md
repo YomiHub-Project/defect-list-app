@@ -10,7 +10,7 @@
 
 ## Người nhận
 
-- [ ] Đọc tất cả các tệp 00 đến 16.
+- [ ] Đọc tất cả các tệp 00 đến 17.
 - [ ] Chạy app trên máy (tệp 03) và kiểm tra (tệp 05).
 - [ ] Khôi phục bản sao lưu. Lưu ý: khôi phục **thay toàn bộ** dữ liệu đang có trên máy, không gộp. Muốn giữ dữ liệu từ nhiều thiết bị thì dùng riêng từng bản.
 

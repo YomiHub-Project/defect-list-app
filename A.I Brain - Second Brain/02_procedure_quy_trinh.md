@@ -2,7 +2,7 @@
 
 ## Khi cập nhật ứng dụng
 
-1. Đọc tất cả các tệp 00 đến 16 trong thư mục này.
+1. Đọc tất cả các tệp 00 đến 17 trong thư mục này.
 2. Lấy code mới nhất từ `main`.
 3. Sửa code trong phạm vi yêu cầu.
 4. Kiểm tra theo tệp 05.
