@@ -1,0 +1,4 @@
+build/
+*.apk
+*.idsig
+tests/out/
