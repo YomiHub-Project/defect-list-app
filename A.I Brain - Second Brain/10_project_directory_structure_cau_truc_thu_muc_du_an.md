@@ -17,6 +17,7 @@ defect-list-app/
 ├── manifest.json   Thông tin cài app vào màn hình chính
 ├── icon.png        Biểu tượng 192 × 192
 ├── README.md       Giới thiệu, cách chạy, cách dùng, việc cần làm
+├── LICENSE         Giấy phép GPL-3.0
 ├── CLAUDE.md       Quy tắc cho Claude Code
 ├── AGENTS.md       Quy tắc cho các công cụ A.I khác
 └── A.I Brain - Second Brain/

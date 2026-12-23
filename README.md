@@ -11,6 +11,7 @@
   [![Phiên bản](https://img.shields.io/github/v/release/YomiHub-Project/defect-list-app?label=phi%C3%AAn%20b%E1%BA%A3n)](https://github.com/YomiHub-Project/defect-list-app/releases)
   [![GitHub Issues](https://img.shields.io/github/issues/YomiHub-Project/defect-list-app.svg)](https://github.com/YomiHub-Project/defect-list-app/issues)
   [![GitHub Pull Requests](https://img.shields.io/github/issues-pr/YomiHub-Project/defect-list-app.svg)](https://github.com/YomiHub-Project/defect-list-app/pulls)
+  [![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
 </div>
 
@@ -174,6 +175,7 @@ Chi tiết và các lỗi đã sửa nằm trong [Bài học kỹ thuật](A.I%2
 1. Trước mỗi lần cập nhật, đọc tất cả các tệp trong `A.I Brain - Second Brain/`, bắt đầu từ [tệp 00](A.I%20Brain%20-%20Second%20Brain/00_README_READ_FIRST_DOC_TRUOC.md).
 2. Làm theo [quy trình cập nhật](A.I%20Brain%20-%20Second%20Brain/02_procedure_quy_trinh.md) và ghi thay đổi vào [nhật ký](A.I%20Brain%20-%20Second%20Brain/12_session%20log_nhat_ky_phien_lam_viec.md).
 3. Không đưa lên kho bản sao lưu JSON, ảnh hiện trường, khóa ký, mật khẩu hoặc khóa API. Kho này công khai.
+4. Mã đóng góp được phát hành theo giấy phép GPL-3.0 của kho. Mã hoặc thư viện lấy từ nơi khác phải có giấy phép tương thích.
 
 ## ✍️ Tác giả <a name = "authors"></a>
 - [@trungluat88-bit](https://github.com/trungluat88-bit) - Đưa mã nguồn ban đầu lên kho
@@ -182,5 +184,6 @@ Chi tiết và các lỗi đã sửa nằm trong [Bài học kỹ thuật](A.I%2
 Xem thêm danh sách [người đóng góp](https://github.com/YomiHub-Project/defect-list-app/contributors) đã tham gia dự án.
 
 ## 🎉 Ghi nhận <a name = "acknowledgement"></a>
+- Mã nguồn phát hành theo giấy phép **GPL-3.0**, xem [LICENSE](LICENSE)
 - Bố cục README theo mẫu Standard của [The Documentation Compendium](https://github.com/race2infinity/The-Documentation-Compendium)
 - Bản Android do Google Antigravity viết, bản Windows do Claude viết; Claude rà soát và kiểm thử cả hai

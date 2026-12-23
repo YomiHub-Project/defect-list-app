@@ -10,6 +10,13 @@ Thêm mục mới lên đầu, theo mẫu:
 - Còn lại:
 ```
 
+## 2026-12-23: Thêm giấy phép GPL-3.0
+
+- Yêu cầu: lấy giấy phép theo kho Applied-Astrology-T-Vi-.
+- Đã làm: thêm `LICENSE` (GPL-3.0, chép nguyên văn từ kho đó); thêm nhãn và ghi chú trong README; cập nhật tệp 07, 10, 17. Không đổi code ứng dụng.
+- Kiểm tra: tệp `LICENSE` giống hệt bản ở kho nguồn.
+- Còn lại: các tệp cài của bản 0.0.1 phát hành trước khi có giấy phép nên chưa kèm `LICENSE`; kèm vào từ bản sau.
+
 ## 2026-12-23: Lưu cách viết README
 
 - Yêu cầu: lưu cách viết README theo mẫu Standard vào A.I Brain.

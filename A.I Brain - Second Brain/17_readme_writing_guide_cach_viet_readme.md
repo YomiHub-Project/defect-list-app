@@ -29,7 +29,7 @@ Tiêu đề viết theo dạng: `## 🧐 Giới thiệu <a name = "about"></a>`
 - Viết bằng tiếng Việt, giữ biểu tượng và tên neo tiếng Anh của mẫu.
 - Mẫu để Việc cần làm và Đóng góp ở `TODO.md` và `CONTRIBUTING.md`. Kho này chưa có hai tệp đó nên viết ngay trong README.
 - Thêm bảng "Tải ứng dụng" ở mục Bắt đầu, link trỏ thẳng tới từng tệp trong Releases.
-- Chỉ thêm nhãn giấy phép khi kho có tệp `LICENSE`. Hiện chưa có.
+- Nhãn giấy phép ghi GPL-3.0 và trỏ tới tệp `LICENSE`. Đổi giấy phép thì đổi cả nhãn và mục Ghi nhận.
 
 ## Khi sửa README
 
