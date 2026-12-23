@@ -60,7 +60,8 @@ Nếu chỉ cần dùng ứng dụng, tải tệp cài trong bảng dưới đâ
 - Có thể đối chiếu tệp đã tải với [SHA256SUMS.txt](https://github.com/YomiHub-Project/defect-list-app/releases/download/v0.0.1/SHA256SUMS.txt).
 
 > [!NOTE]
-> Bản 0.0.1 chưa được thử trên máy Windows 7 thật và máy Windows ARM64.
+> - Bản 0.0.1 chưa được thử trên máy Windows 7 thật và máy Windows ARM64.
+> - Trên Android 6, nút tải bản cập nhật trong ứng dụng báo lỗi TLS. Hãy tải APK bằng máy khác rồi chép sang cài đè; dữ liệu được giữ nguyên.
 
 ### Yêu cầu <a name = "prerequisites"></a>
 Cần Git và công cụ của bản muốn dựng. Các lệnh dựng chạy trong PowerShell trên Windows.
@@ -165,6 +166,7 @@ Giữ nguyên địa chỉ trang web. Dữ liệu gắn với tên miền, nên 
 Ba bản chỉ dùng thư viện có sẵn của hệ điều hành hoặc trình duyệt, không kèm thư viện ngoài.
 
 ## 📌 Việc cần làm <a name = "todo"></a>
+- [ ] Android 6: tải được bản cập nhật ngay trong ứng dụng
 - [ ] Kiểm thử trên máy Windows 7 và máy Windows ARM64 thật
 - [ ] Bản web: mở được khi mất mạng
 - [ ] Bản web: đổi tên và xóa dự án

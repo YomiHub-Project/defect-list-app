@@ -17,6 +17,13 @@ Thêm mục mới lên đầu, theo mẫu:
 - Kiểm tra: tệp tải về từ Release khớp SHA-256. Cập nhật đạt trên Windows (setup, portable, appx) và Android 14; bảng đầy đủ ở tệp 05.
 - Còn lại: trên Android 6, nút tải báo lỗi TLS (tệp 04).
 
+## 2026-12-23: Ghi lỗi cập nhật trên Android 6 vào README
+
+- Yêu cầu: README khớp với vấn đề còn lại ở tệp 04.
+- Đã làm: thêm cách cập nhật tạm cho Android 6 và một việc cần làm. Không đổi code ứng dụng.
+- Kiểm tra: khớp với kết quả thử cập nhật ở tệp 05.
+- Còn lại: sửa lỗi TLS ở bản sau.
+
 ## 2026-12-23: Thêm giấy phép GPL-3.0
 
 - Yêu cầu: lấy giấy phép theo kho Applied-Astrology-T-Vi-.
