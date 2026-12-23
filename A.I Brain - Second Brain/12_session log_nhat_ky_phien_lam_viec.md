@@ -10,6 +10,13 @@ Thêm mục mới lên đầu, theo mẫu:
 - Còn lại:
 ```
 
+## 2026-12-23: Viết lại README
+
+- Yêu cầu: viết lại README theo mẫu Standard của The Documentation Compendium.
+- Đã làm: viết lại bằng tiếng Việt, đủ các mục của mẫu. Việc cần làm và Đóng góp nằm ngay trong README vì kho chưa có tệp riêng. Bỏ nhãn giấy phép vì kho chưa có tệp LICENSE; bỏ nhãn đếm issue và pull request vì chúng không đọc được kho riêng tư. Không đổi code ứng dụng.
+- Kiểm tra: các liên kết nội bộ đều đúng.
+- Còn lại: khi sửa một mục trong tệp 04, cập nhật cả phần "Việc cần làm" của README.
+
 ## 2026-12-23: Quy tắc đẩy thẳng lên GitHub
 
 - Yêu cầu: mỗi lần cập nhật đều đẩy thẳng lên GitHub, chỉ làm khác khi người dùng yêu cầu khác.
