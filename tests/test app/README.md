@@ -84,7 +84,7 @@ Thử ngày 2026-12-23 trên đúng các tệp phát hành, bằng dữ liệu g
 
 ## Trong thư mục này
 
-- `windows-…/`: ảnh từng bước và `quy_trinh.mp4`. Hộp chọn tệp và đường dẫn có tên tài khoản đã được che.
+- `windows-…/`: ảnh từng bước và `quy_trinh.mp4`. Hộp chọn tệp và đường dẫn có tên tài khoản đã được che. `windows-appxbundle/04_xem_anh.png` là khung hình lấy từ video, vì ảnh chụp ban đầu ra trước khi cửa sổ vẽ xong.
 - `android-6/`, `android-14/`, `note9-android-10/`: ảnh và video từng phần. Video chỉ giữ khung hình của ứng dụng; trình chọn tệp, camera, bảng chia sẻ và trình in đã được cắt bỏ, thanh thông báo đã được che. Vì vậy các bước đó chỉ có trong `ketqua.txt`.
 - `bao-cao-mau/`: báo cáo PDF, Excel, HTML, ZIP do bản Windows xuất ra.
 - `kich-ban/`: kịch bản đã dùng. `partA` đến `partG` ứng với các video cùng tên.
