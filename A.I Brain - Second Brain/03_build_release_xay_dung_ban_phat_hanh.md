@@ -32,6 +32,7 @@ powershell -File packaging\package.ps1 -Version 0.0.1 -Out <thư mục ra>
    `Yomi-Defect-List-App-<bản>-portable-<x64|x86|arm64>.zip`, `…-windows.appxbundle`, `…-setup.exe`, `….apk`, `SHA256SUMS.txt`.
 3. Ứng dụng từ chối tệp không có trong `SHA256SUMS.txt` hoặc sai mã.
 4. Tải lại mọi tệp từ GitHub, so SHA-256, rồi ghi vào tệp 16.
+5. Đổi số phiên bản trong các link tải của `README.md`, vì chúng trỏ thẳng tới từng tệp.
 
 ## Web
 

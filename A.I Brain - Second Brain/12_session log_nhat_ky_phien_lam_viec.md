@@ -10,6 +10,13 @@ Thêm mục mới lên đầu, theo mẫu:
 - Còn lại:
 ```
 
+## 2026-12-23: Viết lại README theo mẫu Standard cho bản 0.0.1
+
+- Yêu cầu: viết lại README theo mẫu Standard của The Documentation Compendium.
+- Đã làm: xếp lại đúng thứ tự các mục của mẫu; thêm Yêu cầu, Dựng từ mã nguồn, Kiểm thử toàn bộ quy trình; link tải trỏ thẳng tới từng tệp của Release v0.0.1; thêm lại nhãn Issues và Pull Requests vì kho đã công khai. Không có nhãn giấy phép vì kho chưa có tệp LICENSE. Không đổi code ứng dụng.
+- Kiểm tra: liên kết nội bộ, mục lục và 7 link tải đều đúng; tệp tải từ Release khớp SHA-256. Chưa mở thử các trang ngoài GitHub (nhãn shields.io, tài liệu công nghệ).
+- Còn lại: mỗi lần phát hành, đổi số phiên bản trong bảng tải của README.
+
 ## 2026-12-23: Yomi-Defect List App 0.0.1, bản native Android và Windows
 
 - Yêu cầu: làm ứng dụng native dùng offline cho Android 6+ và Windows 7+, có mục Cài Đặt Ứng Dụng và cập nhật, logo mới, thử trên máy ảo, máy thật và Windows, có ảnh và video.
