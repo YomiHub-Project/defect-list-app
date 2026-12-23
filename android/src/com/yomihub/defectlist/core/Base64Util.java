@@ -112,4 +112,28 @@ public final class Base64Util {
         }
         return out;
     }
+
+    /** Encodes a whole file, a block at a time. */
+    public static void encode(java.io.File file, java.io.Writer out) throws java.io.IOException {
+        java.io.InputStream in = new java.io.FileInputStream(file);
+        try {
+            byte[] buf = new byte[3 * 8192];
+            int n = 0;
+            while (true) {
+                int r = in.read(buf, n, buf.length - n);
+                if (r > 0) {
+                    n += r;
+                }
+                if (r < 0 || n == buf.length) {
+                    out.write(encode(n == buf.length ? buf : java.util.Arrays.copyOf(buf, n)));
+                    n = 0;
+                }
+                if (r < 0) {
+                    return;
+                }
+            }
+        } finally {
+            in.close();
+        }
+    }
 }

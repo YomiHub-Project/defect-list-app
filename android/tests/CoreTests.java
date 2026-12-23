@@ -62,6 +62,7 @@ public class CoreTests {
             throw new RuntimeException("Cannot create temp dir: " + tmpRoot);
         }
         try {
+            scratch = new File(tmpRoot, "scratch");
             run("Base64Util roundtrip & validation", new ThrowingRunnable() {
                 public void run() { testBase64(); }
             });
@@ -82,6 +83,9 @@ public class CoreTests {
             });
             run("Backup v1 export, validate & restore", new ThrowingRunnable() {
                 public void run() throws Exception { testBackup(tmpRoot); }
+            });
+            run("Backup photo streaming", new ThrowingRunnable() {
+                public void run() throws Exception { testBackupStreaming(tmpRoot); }
             });
             run("ReportHtml escaping, scope & images", new ThrowingRunnable() {
                 public void run() throws Exception { testReportHtml(tmpRoot); }
@@ -418,20 +422,22 @@ public class CoreTests {
         assertEquals(2, rec.state.projects.get(0).rooms.get(0).items.size(), "recovered previous .bak snapshot");
         assertEquals(1, rec.state.projects.get(0).rooms.get(0).items.get(0).after.size(), "recovered .bak holds snapshot before deletePhotosAfterSave");
 
-        // 7. Corrupt state.json WITHOUT .bak -> readOnly=true, never overwrite
-        File dir2 = new File(tmpRoot, "store2");
-        dir2.mkdirs();
-        File badState = new File(dir2, "state.json");
-        JsonStore.writeUtf8File(badState, "{totally invalid");
-        final JsonStore store2 = new JsonStore(dir2);
-        JsonStore.LoadResult ro = store2.load();
-        assertTrue(ro.readOnly, "corrupt without bak is readOnly");
-        assertTrue(store2.isReadOnly(), "store.isReadOnly()");
-        assertThrows(IllegalStateException.class, new ThrowingRunnable() {
-            public void run() throws Exception {
-                store2.save(Model.freshState());
+        // 7. Corrupt state.json, with no .bak or a corrupt one -> damaged files kept, new writable list
+        for (int k = 0; k < 2; k++) {
+            File dir2 = new File(tmpRoot, "store2-" + k);
+            dir2.mkdirs();
+            JsonStore.writeUtf8File(new File(dir2, "state.json"), "{totally invalid");
+            if (k == 1) {
+                JsonStore.writeUtf8File(new File(dir2, "state.json.bak"), "{also invalid");
             }
-        }, "save blocked in readOnly");
+            JsonStore store2 = new JsonStore(dir2);
+            JsonStore.LoadResult fr = store2.load();
+            assertTrue(!fr.readOnly && !store2.isReadOnly(), "writable after corruption");
+            assertTrue(fr.message != null && fr.message.length() > 0, "user is told");
+            assertEquals(1 + k, dir2.list().length, "damaged files kept");
+            store2.save(fr.state);
+            assertEquals(2 + k, dir2.list().length, "damaged files still kept after save");
+        }
 
         // 8. I/O error reading state.json (directory instead of file) -> readOnly=true, not renamed
         File dir3 = new File(tmpRoot, "store3");
@@ -449,6 +455,63 @@ public class CoreTests {
         store.pruneOrphanPhotos(st);
         assertTrue(!orphan.exists(), "orphan deleted");
         assertTrue(new File(store.getPhotosDir(), p1).exists(), "referenced kept");
+    }
+
+    private static Backup.Prepared prepare(String json, JsonStore store) throws IOException {
+        return Backup.prepare(new ByteArrayInputStream(json.getBytes(Charset.forName("UTF-8"))), store);
+    }
+
+    private static File scratch;
+
+    private static void checkBackup(String json) throws IOException {
+        Backup.Prepared p = prepare(json, new JsonStore(scratch));
+        p.discard();
+    }
+
+    private static String exportBackup(Model.AppState s, File photos) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        Backup.export(s, photos, out);
+        return new String(out.toByteArray(), Charset.forName("UTF-8"));
+    }
+
+    private static Backup.RestoreResult restoreBackup(String json, JsonStore store, File dir) throws IOException {
+        return Backup.restore(prepare(json, store), store, dir);
+    }
+
+    private static void testBackupStreaming(File tmpRoot) throws Exception {
+        JsonStore store = new JsonStore(new File(tmpRoot, "stream-data"));
+        Model.AppState s = store.load().state;
+        Model.Room r = Model.currentRoom(s);
+        Model.addLines(r, "\"data\":\"data:image/png;base64,AAAA\" \\ photo-0. 😀");
+        store.getPhotosDir().mkdirs();
+        // Sizes around the 3-byte groups and the 12288/16384 block limits
+        int[] sizes = {1, 2, 3, 12287, 12288, 12289, 24575, 24576, 24577, 49152, 500001};
+        List<byte[]> bytes = new ArrayList<byte[]>();
+        for (int n : sizes) {
+            byte[] b = new byte[n];
+            new java.util.Random(n).nextBytes(b);
+            JsonStore.writeBytesFile(new File(store.getPhotosDir(), "s" + n + ".jpg"), b);
+            r.items.get(0).before.add(new Model.PhotoRef("s" + n, "2026-12-23", "s" + n + ".jpg"));
+            bytes.add(b);
+        }
+        r.items.get(0).after.add(new Model.PhotoRef("gone", "2026-12-23", "gone.jpg"));
+        store.save(s);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        assertEquals(1, Backup.export(s, store.getPhotosDir(), out), "missing photo is counted, not fatal");
+        String json = new String(out.toByteArray(), Charset.forName("UTF-8"));
+        MiniJson.parse(json);
+        Backup.RestoreResult rr = restoreBackup(json, store, new File(tmpRoot, "stream-out"));
+        Model.DefectItem it = Model.currentRoom(rr.state).items.get(0);
+        assertEquals(r.items.get(0).text, it.text, "text that looks like a photo is untouched");
+        for (int i = 0; i < sizes.length; i++) {
+            assertTrue(Arrays.equals(bytes.get(i), JsonStore.readBytesFile(new File(store.getPhotosDir(), it.before.get(i).file))), "photo " + sizes[i]);
+        }
+        assertEquals(0, it.after.size(), "missing photo left out");
+        assertTrue(!new File(tmpRoot, "stream-data/restore_tmp").exists(), "temporary folder removed");
+        restoreBackup(json.replace("/", "\\/"), store, new File(tmpRoot, "stream-out"));   // escaped slashes are valid JSON
+        assertRejectsBackup(json.substring(0, json.length() / 2), "truncated");
+        assertRejectsBackup(json.replace("\"data\":\"data:image/jpeg;base64,", "\"\\u0064ata\":\"data:image/jpeg;file,99999"), "forged reference");
+        assertRejectsBackup("PK not json", "other file type");
     }
 
     private static void testBackup(File tmpRoot) throws Exception {
@@ -478,12 +541,12 @@ public class CoreTests {
                 + "}";
 
         // validateRawV1 accepts valid backup
-        Backup.validateRawV1(validJson);
+        checkBackup(validJson);
 
         // Roundtrip exportJsonV1
-        String exported = Backup.exportJsonV1(initial, store.getPhotosDir());
+        String exported = exportBackup(initial, store.getPhotosDir());
         assertTrue(exported.contains("data:image/jpeg;base64,"), "export embeds jpeg data URL");
-        Backup.validateRawV1(exported);
+        checkBackup(exported);
 
         // Reject invalid variations
         assertRejectsBackup(validJson.replace("\"version\":1", "\"version\":2"), "wrong version");
@@ -505,14 +568,14 @@ public class CoreTests {
         JsonStore.failNextWriteForTest = true;
         assertThrows(IOException.class, new ThrowingRunnable() {
             public void run() throws Exception {
-                Backup.restoreFromJsonV1(validJson, store, backupDir);
+                restoreBackup(validJson, store, backupDir);
             }
         }, "restore fails when save fails");
         assertTrue(new File(store.getPhotosDir(), "old.jpg").exists(), "old photo preserved on failed restore");
         assertEquals("Dự án mẫu", store.load().state.projects.get(0).name, "old state preserved on failed restore");
 
         // Successful restore
-        Backup.RestoreResult rr = Backup.restoreFromJsonV1(validJson, store, backupDir);
+        Backup.RestoreResult rr = restoreBackup(validJson, store, backupDir);
         assertEquals(1, rr.restoredPhotos, "restored 1 photo");
         assertTrue(rr.preRestoreBackupFile != null && rr.preRestoreBackupFile.exists(), "pre-restore backup created");
         assertTrue(!new File(store.getPhotosDir(), "old.jpg").exists(), "old unreferenced photo deleted after restore");
@@ -525,7 +588,7 @@ public class CoreTests {
         JsonStore.failNextWriteForTest = true;
         assertThrows(IOException.class, new ThrowingRunnable() {
             public void run() throws Exception {
-                Backup.restoreFromJsonV1(validJson, store, backupDir);
+                restoreBackup(validJson, store, backupDir);
             }
         }, "re-restore fails when save fails");
         assertTrue(Arrays.equals(existingPhotoBytesBefore,
@@ -533,7 +596,7 @@ public class CoreTests {
                 "existing photo untouched on failed re-restore");
 
         // Successful re-restore replaces old file after save
-        Backup.RestoreResult rr2 = Backup.restoreFromJsonV1(validJson, store, backupDir);
+        Backup.RestoreResult rr2 = restoreBackup(validJson, store, backupDir);
         String newPhotoFile = rr2.state.projects.get(0).rooms.get(0).items.get(0).before.get(0).file;
         assertTrue(!existingPhotoFile.equals(newPhotoFile), "collision avoided before commit");
         assertTrue(new File(store.getPhotosDir(), newPhotoFile).exists(), "new photo installed");
@@ -548,8 +611,8 @@ public class CoreTests {
 
     private static void assertRejectsBackup(final String json, String label) {
         assertThrows(IllegalArgumentException.class, new ThrowingRunnable() {
-            public void run() {
-                Backup.validateRawV1(json);
+            public void run() throws Exception {
+                checkBackup(json);
             }
         }, "should reject: " + label);
     }
@@ -594,7 +657,9 @@ public class CoreTests {
         ReportHtml.ScopeData filteredScope = ReportHtml.buildScope(st, "filtered", "sum", Model.STATUS_PASS);
         assertEquals(1, filteredScope.totalItems, "filtered scope has 1 item");
 
-        String html = ReportHtml.generate(projScope, photosDir);
+        java.io.StringWriter hw = new java.io.StringWriter();
+        ReportHtml.write(projScope, photosDir, hw);
+        String html = hw.toString();
         assertTrue(html.contains("DANH SÁCH LỖI – DEFECT LIST"), "title present");
         assertTrue(html.contains("A4 landscape"), "A4 landscape CSS");
         assertTrue(html.contains("table-header-group"), "repeating header CSS");

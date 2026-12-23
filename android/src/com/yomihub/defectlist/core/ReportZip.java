@@ -36,14 +36,17 @@ public final class ReportZip {
         String htmlName = "Defect-list-" + date + ".html";
         String xlsxName = "Defect-list-" + date + ".xlsx";
 
-        String htmlContent = ReportHtml.generate(data, photosDir);
-        byte[] xlsxBytes = ReportXlsx.generateBytes(data, photosDir);
 
         FileOutputStream fos = new FileOutputStream(outFile, false);
         ZipOutputStream zos = new ZipOutputStream(fos);
         try {
-            putEntry(zos, htmlName, htmlContent.getBytes(JsonStore.UTF_8));
-            putEntry(zos, xlsxName, xlsxBytes);
+            zos.putNextEntry(new ZipEntry(htmlName));
+            ReportHtml.write(data, photosDir, new java.io.BufferedWriter(
+                    new java.io.OutputStreamWriter(zos, JsonStore.UTF_8), 1 << 16));
+            zos.closeEntry();
+            zos.putNextEntry(new ZipEntry(xlsxName));
+            ReportXlsx.write(data, photosDir, zos);
+            zos.closeEntry();
 
             Set<String> usedRoomDirs = new HashSet<String>();
             if (data.rooms != null) {
@@ -99,19 +102,14 @@ public final class ReportZip {
             if (!f.exists() || !f.isFile()) {
                 continue;
             }
-            byte[] bytes = JsonStore.readBytesFile(f);
-            String subtype = ReportHtml.detectMimeSubtype(bytes, ph.file);
+            String subtype = ReportHtml.detectMimeSubtype(JsonStore.readHead(f, 12), ph.file);
             String ext = ReportHtml.extensionForSubtype(subtype);
             String entryName = "photos/" + roomDir + "/" + code + "_" + kind + "_" + idx + "." + ext;
-            putEntry(zos, entryName, bytes);
+            zos.putNextEntry(new ZipEntry(entryName));
+            JsonStore.copyFile(f, zos);
+            zos.closeEntry();
             idx++;
         }
     }
 
-    private static void putEntry(ZipOutputStream zos, String name, byte[] bytes) throws IOException {
-        ZipEntry entry = new ZipEntry(name);
-        zos.putNextEntry(entry);
-        zos.write(bytes);
-        zos.closeEntry();
-    }
 }

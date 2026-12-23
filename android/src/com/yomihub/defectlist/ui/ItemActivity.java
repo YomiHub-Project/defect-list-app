@@ -172,6 +172,22 @@ public class ItemActivity extends Activity {
         outState.putString(KEY_PENDING_KIND, pendingPhotoKind);
     }
 
+    private static ItemActivity current;
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        current = this;
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (current == this) {
+            current = null;
+        }
+        super.onDestroy();
+    }
+
     private boolean resolveItem() {
         Model.AppState st = app.getState();
         if (st == null || st.projects == null) {
@@ -871,6 +887,8 @@ public class ItemActivity extends Activity {
                 Exception err = null;
                 try {
                     ref = ImageHelper.saveCompressedPhoto(ItemActivity.this, srcFile, photosDir);
+                } catch (OutOfMemoryError e) {
+                    err = new IOException("Thiết bị không đủ bộ nhớ.");
                 } catch (Exception e) {
                     err = e;
                 } finally {
@@ -885,22 +903,19 @@ public class ItemActivity extends Activity {
                     @Override
                     public void run() {
                         UiHelper.safeDismiss(ItemActivity.this, busy);
-                        if (isFinishing() || isDestroyed()) {
-                            return;
-                        }
                         if (finalErr != null || finalRef == null) {
-                            UiHelper.toast(ItemActivity.this, "Không thể lưu ảnh: "
+                            UiHelper.toast(app, "Không thể lưu ảnh: "
                                     + (finalErr != null ? finalErr.getMessage() : "Lỗi không xác định"));
                             return;
                         }
                         targetList(kind).add(finalRef);
                         try {
                             app.saveImmediateAndDeletePhotos(Collections.<String>emptyList());
-                            UiHelper.toast(ItemActivity.this, "Đã thêm ảnh.");
+                            UiHelper.toast(app, "Đã thêm ảnh.");
                         } catch (IOException e) {
-                            UiHelper.toast(ItemActivity.this, "Lỗi lưu trạng thái: " + e.getMessage());
+                            UiHelper.toast(app, "Lỗi lưu trạng thái: " + e.getMessage());
                         }
-                        renderPhotos();
+                        showImported();
                     }
                 });
             }
@@ -919,6 +934,8 @@ public class ItemActivity extends Activity {
                     try {
                         Model.PhotoRef ref = ImageHelper.saveCompressedPhoto(ItemActivity.this, uri, photosDir);
                         added.add(ref);
+                    } catch (OutOfMemoryError e) {
+                        failedCount++;
                     } catch (Exception e) {
                         failedCount++;
                     }
@@ -928,27 +945,33 @@ public class ItemActivity extends Activity {
                     @Override
                     public void run() {
                         UiHelper.safeDismiss(ItemActivity.this, busy);
-                        if (isFinishing() || isDestroyed()) {
-                            return;
-                        }
                         if (!added.isEmpty()) {
                             targetList(kind).addAll(added);
                             try {
                                 app.saveImmediateAndDeletePhotos(Collections.<String>emptyList());
                             } catch (IOException e) {
-                                UiHelper.toast(ItemActivity.this, "Lỗi lưu trạng thái: " + e.getMessage());
+                                UiHelper.toast(app, "Lỗi lưu trạng thái: " + e.getMessage());
                             }
-                            renderPhotos();
+                            showImported();
                         }
                         if (finalFailed == 0) {
-                            UiHelper.toast(ItemActivity.this, "Đã thêm " + added.size() + " ảnh.");
+                            UiHelper.toast(app, "Đã thêm " + added.size() + " ảnh.");
                         } else {
-                            UiHelper.toast(ItemActivity.this, "Đã thêm " + added.size() + " ảnh (" + finalFailed + " ảnh lỗi).");
+                            UiHelper.toast(app, "Đã thêm " + added.size() + " ảnh (" + finalFailed + " ảnh lỗi).");
                         }
                     }
                 });
             }
         }).start();
+    }
+
+    /** The item lives in the app, so a screen rotated away still gets its photo; the new screen redraws. */
+    private void showImported() {
+        if (!isDestroyed()) {
+            renderPhotos();
+        } else if (current != null && current != this && !current.isDestroyed()) {
+            current.renderPhotos();
+        }
     }
 
     private List<Model.PhotoRef> targetList(String kind) {

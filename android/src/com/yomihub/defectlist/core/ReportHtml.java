@@ -77,7 +77,7 @@ public final class ReportHtml {
         return data;
     }
 
-    public static String generate(ScopeData data, File photosDir) throws IOException {
+    public static void write(ScopeData data, File photosDir, java.io.Writer sb) throws IOException {
         if (data == null) {
             throw new IllegalArgumentException("ScopeData không được null");
         }
@@ -85,7 +85,6 @@ public final class ReportHtml {
         String exportDate = (data.exportDate == null || data.exportDate.isEmpty())
                 ? Model.today() : data.exportDate;
 
-        StringBuilder sb = new StringBuilder(8192);
         sb.append("<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\">");
         sb.append("<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">");
         sb.append("<title>Danh sách lỗi – ").append(Escaper.html(projectName)).append("</title>");
@@ -110,7 +109,7 @@ public final class ReportHtml {
         sb.append("<h1>DANH SÁCH LỖI – DEFECT LIST</h1>");
         sb.append("<p><b>Dự án:</b> ").append(Escaper.html(projectName))
                 .append("<br><b>Ngày xuất:</b> ").append(Escaper.html(exportDate))
-                .append("<br><b>Tổng số lỗi:</b> ").append(data.totalItems).append("</p>");
+                .append("<br><b>Tổng số lỗi:</b> ").append(String.valueOf(data.totalItems)).append("</p>");
 
         if (data.rooms != null) {
             for (RoomSlice slice : data.rooms) {
@@ -140,8 +139,12 @@ public final class ReportHtml {
                         sb.append("<td>").append(htmlWithBreaks(item.text))
                                 .append("<br><br><b>Nhà thầu:</b> ")
                                 .append(Escaper.html(contractor)).append("</td>");
-                        sb.append("<td>").append(renderPhotos(item.before, photosDir)).append("</td>");
-                        sb.append("<td>").append(renderPhotos(item.after, photosDir)).append("</td>");
+                        sb.append("<td>");
+                        writePhotos(item.before, photosDir, sb);
+                        sb.append("</td>");
+                        sb.append("<td>");
+                        writePhotos(item.after, photosDir, sb);
+                        sb.append("</td>");
                         sb.append("<td><b>").append(Escaper.html(safe(item.status))).append("</b>");
                         if (item.reviewDate != null && !item.reviewDate.isEmpty()) {
                             sb.append("<br>").append(Escaper.html(item.reviewDate));
@@ -157,38 +160,24 @@ public final class ReportHtml {
             }
         }
         sb.append("</body></html>");
-        return sb.toString();
+        sb.flush();
     }
 
-    private static String renderPhotos(List<Model.PhotoRef> photos, File photosDir) throws IOException {
+    private static void writePhotos(List<Model.PhotoRef> photos, File photosDir, java.io.Writer w) throws IOException {
         if (photos == null || photos.isEmpty()) {
-            return "—";
+            w.write("—");
+            return;
         }
-        StringBuilder sb = new StringBuilder();
         for (Model.PhotoRef ph : photos) {
-            if (ph == null) {
+            File file = JsonStore.isSafeBasename(ph.file) ? new File(photosDir, ph.file) : null;
+            if (file == null || !file.isFile()) {
+                w.write("<figure><figcaption>Thiếu tệp ảnh</figcaption></figure>");
                 continue;
             }
-            if (!JsonStore.isSafeBasename(ph.file) || photosDir == null) {
-                sb.append("<figure><figcaption>").append(Escaper.html("Không đọc được ảnh"))
-                        .append("</figcaption></figure>");
-                continue;
-            }
-            File file = new File(photosDir, ph.file);
-            if (!file.exists() || !file.isFile()) {
-                sb.append("<figure><figcaption>").append(Escaper.html("Thiếu tệp ảnh: " + ph.file))
-                        .append("</figcaption></figure>");
-                continue;
-            }
-            byte[] bytes = JsonStore.readBytesFile(file);
-            String subtype = detectMimeSubtype(bytes, ph.file);
-            String dataUrl = "data:image/" + subtype + ";base64," + Base64Util.encode(bytes);
-            sb.append("<figure><img src=\"").append(Escaper.html(dataUrl))
-                    .append("\" alt=\"Ảnh lỗi\"><figcaption>")
-                    .append(Escaper.html(safe(ph.date)))
-                    .append("</figcaption></figure>");
+            w.write("<figure><img src=\"data:image/" + detectMimeSubtype(JsonStore.readHead(file, 12), ph.file) + ";base64,");
+            Base64Util.encode(file, w);
+            w.write("\" alt=\"Ảnh lỗi\"><figcaption>" + Escaper.html(safe(ph.date)) + "</figcaption></figure>");
         }
-        return sb.length() == 0 ? "—" : sb.toString();
     }
 
     private static String htmlWithBreaks(String s) {

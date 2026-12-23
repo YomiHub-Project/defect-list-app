@@ -1,6 +1,5 @@
 package com.yomihub.defectlist.core;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -38,15 +37,15 @@ public final class ReportXlsx {
         final String partName;   // e.g. "xl/media/image1.jpg"
         final String relTarget;  // e.g. "../media/image1.jpg"
         final String ext;        // e.g. "jpg"
-        final byte[] bytes;
+        final File file;
         final int widthPx;
         final int heightPx;
 
-        MediaAsset(String partName, String relTarget, String ext, byte[] bytes, int widthPx, int heightPx) {
+        MediaAsset(String partName, String relTarget, String ext, File file, int widthPx, int heightPx) {
             this.partName = partName;
             this.relTarget = relTarget;
             this.ext = ext;
-            this.bytes = bytes;
+            this.file = file;
             this.widthPx = widthPx;
             this.heightPx = heightPx;
         }
@@ -106,11 +105,9 @@ public final class ReportXlsx {
         if (parent != null && !parent.exists() && !parent.mkdirs()) {
             throw new IOException("Không tạo được thư mục xuất: " + parent.getAbsolutePath());
         }
-        byte[] xlsxBytes = generateBytes(data, photosDir);
         FileOutputStream fos = new FileOutputStream(outFile, false);
         try {
-            fos.write(xlsxBytes);
-            fos.flush();
+            write(data, photosDir, fos);
             fos.getFD().sync();
         } finally {
             try {
@@ -120,16 +117,8 @@ public final class ReportXlsx {
         }
     }
 
-    static byte[] generateBytes(ReportHtml.ScopeData data, File photosDir) throws IOException {
-        if (data == null) {
-            throw new IllegalArgumentException("ScopeData không được null");
-        }
-        ByteArrayOutputStream baos = new ByteArrayOutputStream(16384);
-        writeZip(data, photosDir, baos);
-        return baos.toByteArray();
-    }
-
-    private static void writeZip(ReportHtml.ScopeData data, File photosDir, OutputStream out) throws IOException {
+    /** Writes the workbook and leaves the stream open. */
+    static void write(ReportHtml.ScopeData data, File photosDir, OutputStream out) throws IOException {
         String projectName = safe(data.projectName);
         String exportDate = (data.exportDate == null || data.exportDate.isEmpty())
                 ? Model.today() : data.exportDate;
@@ -243,7 +232,17 @@ public final class ReportXlsx {
             sheets.add(new SheetModel(sheetIndex1, sheetName, sheetXml, drawingXml, drawingRelsXml));
         }
 
-        ZipOutputStream zos = new ZipOutputStream(out);
+        ZipOutputStream zos = new ZipOutputStream(new java.io.BufferedOutputStream(new java.io.FilterOutputStream(out) {
+            @Override
+            public void write(byte[] b, int off, int len) throws IOException {
+                out.write(b, off, len);
+            }
+
+            @Override
+            public void close() throws IOException {
+                flush();
+            }
+        }, 1 << 16));
         try {
             putUtf8Entry(zos, "[Content_Types].xml", buildContentTypesXml(sheets, usedMediaExts));
             putUtf8Entry(zos, "_rels/.rels", buildRootRelsXml());
@@ -261,7 +260,9 @@ public final class ReportXlsx {
                 }
             }
             for (MediaAsset asset : mediaList) {
-                putBinaryEntry(zos, asset.partName, asset.bytes);
+                zos.putNextEntry(new ZipEntry(asset.partName));
+                JsonStore.copyFile(asset.file, zos);
+                zos.closeEntry();
             }
             zos.finish();
         } finally {
@@ -302,7 +303,7 @@ public final class ReportXlsx {
                 int num = mediaList.size() + 1;
                 String partName = "xl/media/image" + num + "." + ext;
                 String relTarget = "../media/image" + num + "." + ext;
-                MediaAsset asset = new MediaAsset(partName, relTarget, ext, bytes, dims[0], dims[1]);
+                MediaAsset asset = new MediaAsset(partName, relTarget, ext, f, dims[0], dims[1]);
                 mediaByFile.put(ph.file, asset);
                 mediaList.add(asset);
                 usedMediaExts.add(ext);

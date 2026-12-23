@@ -133,22 +133,10 @@ public class JsonStore {
                                 + " và không đọc được state.json.bak. Ứng dụng đang chạy ở chế độ chỉ xem.";
                         return res;
                     } catch (IllegalArgumentException bakCorrupt) {
-                        this.readOnly = true;
-                        res.state = Model.freshState();
-                        res.readOnly = true;
-                        res.message = "Tệp state.json bị hỏng"
-                                + (renamed ? " (đã lưu thành " + corruptDest.getName() + ")" : "")
-                                + " và bản dự phòng state.json.bak cũng không hợp lệ. Chạy ở chế độ chỉ xem.";
-                        return res;
+                        return startFresh(res, renamed);
                     }
                 } else {
-                    this.readOnly = true;
-                    res.state = Model.freshState();
-                    res.readOnly = true;
-                    res.message = "Tệp state.json bị hỏng"
-                            + (renamed ? " (đã lưu thành " + corruptDest.getName() + ")" : "")
-                            + " và không có bản dự phòng state.json.bak. Ứng dụng đang chạy ở chế độ chỉ xem.";
-                    return res;
+                    return startFresh(res, renamed);
                 }
             }
         }
@@ -171,11 +159,7 @@ public class JsonStore {
                     + "). Chạy ở chế độ chỉ xem.";
             return res;
         } catch (IllegalArgumentException e) {
-            this.readOnly = true;
-            res.state = Model.freshState();
-            res.readOnly = true;
-            res.message = "Thiếu state.json và bản dự phòng state.json.bak bị hỏng. Chạy ở chế độ chỉ xem.";
-            return res;
+            return startFresh(res, true);
         }
     }
 
@@ -306,6 +290,22 @@ public class JsonStore {
             }
         }
         return count;
+    }
+
+    /**
+     * No readable copy is left. The damaged files are kept under new names and a new list starts, so the
+     * user can restore a backup. If they cannot be moved aside, nothing may be written.
+     */
+    private LoadResult startFresh(LoadResult res, boolean stateMoved) {
+        boolean moved = stateMoved && (!bakFile.exists() || bakFile.renameTo(uniqueCorruptFile()));
+        this.readOnly = !moved;
+        res.state = Model.freshState();
+        res.readOnly = !moved;
+        res.recoveredFromBackup = true;
+        res.message = "Tệp dữ liệu bị hỏng và không có bản dự phòng đọc được. "
+                + (moved ? "Tệp hỏng được giữ lại trong ứng dụng; danh sách mới đã mở. Hãy khôi phục từ bản sao lưu JSON nếu có."
+                : "Ứng dụng chạy ở chế độ chỉ xem để không ghi đè.");
+        return res;
     }
 
     private File uniqueCorruptFile() {
@@ -546,6 +546,35 @@ public class JsonStore {
 
     public static String readUtf8File(File file) throws IOException {
         return new String(readBytesFile(file), UTF_8);
+    }
+
+    /** First bytes of a file (fewer if the file is shorter). */
+    static byte[] readHead(File file, int count) throws IOException {
+        FileInputStream in = new FileInputStream(file);
+        try {
+            byte[] buf = new byte[count];
+            int n = 0;
+            int r;
+            while (n < count && (r = in.read(buf, n, count - n)) > 0) {
+                n += r;
+            }
+            return java.util.Arrays.copyOf(buf, n);
+        } finally {
+            in.close();
+        }
+    }
+
+    static void copyFile(File file, java.io.OutputStream out) throws IOException {
+        FileInputStream in = new FileInputStream(file);
+        try {
+            byte[] buf = new byte[1 << 16];
+            int r;
+            while ((r = in.read(buf)) > 0) {
+                out.write(buf, 0, r);
+            }
+        } finally {
+            in.close();
+        }
     }
 
     public static byte[] readBytesFile(File file) throws IOException {

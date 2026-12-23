@@ -371,40 +371,4 @@ final class UiHelper {
         }
     }
 
-    static String readUtf8FromUri(Context ctx, Uri uri) throws IOException {
-        InputStream in = ctx.getContentResolver().openInputStream(uri);
-        if (in == null) {
-            throw new IOException("Không thể mở tệp đã chọn.");
-        }
-        try {
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buf = new byte[16384];
-            int n;
-            while ((n = in.read(buf)) != -1) {
-                out.write(buf, 0, n);
-            }
-            return new String(out.toByteArray(), "UTF-8");
-        } finally {
-            try {
-                in.close();
-            } catch (IOException ignored) {
-            }
-        }
-    }
-
-    static void writeUtf8ToUri(Context ctx, Uri uri, String content) throws IOException {
-        OutputStream out = ctx.getContentResolver().openOutputStream(uri, "w");
-        if (out == null) {
-            throw new IOException("Không thể ghi vào tệp đã chọn.");
-        }
-        try {
-            out.write(content.getBytes("UTF-8"));
-            out.flush();
-        } finally {
-            try {
-                out.close();
-            } catch (IOException ignored) {
-            }
-        }
-    }
 }

@@ -25,7 +25,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.yomihub.defectlist.R;
-import com.yomihub.defectlist.core.Backup;
 import com.yomihub.defectlist.core.FileNaming;
 import com.yomihub.defectlist.core.Model;
 import com.yomihub.defectlist.provider.ShareProvider;
@@ -197,7 +196,7 @@ public class SettingsActivity extends Activity {
         quickShareBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                quickShareBackup();
+                BackupFlow.share(SettingsActivity.this);
             }
         });
         LinearLayout.LayoutParams qsLp = new LinearLayout.LayoutParams(
@@ -369,51 +368,6 @@ public class SettingsActivity extends Activity {
         storageStatsView.setText("Ảnh đã lưu: " + photoCount + " tệp  ·  " + DefectApp.formatBytes(photoBytes));
     }
 
-    private void quickShareBackup() {
-        app.flushNow();
-        final Model.AppState snapshot = Model.deepCopy(app.getState());
-        final File photosDir = app.getStore().getPhotosDir();
-        final File shareDir = ShareProvider.getShareDir(this);
-        final Dialog busy = UiHelper.showBusyDialog(this, "Đang tạo bản sao lưu JSON…");
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                File outFile = null;
-                Exception err = null;
-                try {
-                    String json = Backup.exportJsonV1(snapshot, photosDir);
-                    outFile = FileNaming.nextBackupFile(shareDir, Model.today());
-                    FileOutputStream fos = new FileOutputStream(outFile);
-                    try {
-                        fos.write(json.getBytes("UTF-8"));
-                        fos.flush();
-                    } finally {
-                        fos.close();
-                    }
-                } catch (Exception e) {
-                    err = e;
-                }
-                final File finalFile = outFile;
-                final Exception finalErr = err;
-                runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        UiHelper.safeDismiss(SettingsActivity.this, busy);
-                        if (isFinishing() || isDestroyed()) {
-                            return;
-                        }
-                        if (finalErr != null || finalFile == null) {
-                            UiHelper.toast(SettingsActivity.this, "Lỗi sao lưu: "
-                                    + (finalErr != null ? finalErr.getMessage() : "Không xác định"));
-                            return;
-                        }
-                        UiHelper.shareFile(SettingsActivity.this, finalFile, "Chia sẻ bản sao lưu JSON");
-                    }
-                });
-            }
-        }).start();
-    }
-
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -422,136 +376,15 @@ public class SettingsActivity extends Activity {
         }
         final Uri uri = data.getData();
         if (requestCode == REQ_EXPORT_BACKUP) {
-            final Model.AppState snapshot = Model.deepCopy(app.getState());
-            final File photosDir = app.getStore().getPhotosDir();
-            final Dialog busy = UiHelper.showBusyDialog(this, "Đang ghi bản sao lưu…");
-            new Thread(new Runnable() {
+            BackupFlow.save(this, uri);
+        } else if (requestCode == REQ_RESTORE_BACKUP) {
+            BackupFlow.restore(this, uri, new Runnable() {
                 @Override
                 public void run() {
-                    Exception err = null;
-                    try {
-                        String json = Backup.exportJsonV1(snapshot, photosDir);
-                        UiHelper.writeUtf8ToUri(SettingsActivity.this, uri, json);
-                    } catch (Exception e) {
-                        err = e;
-                    }
-                    final Exception finalErr = err;
-                    runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            UiHelper.safeDismiss(SettingsActivity.this, busy);
-                            if (finalErr != null) {
-                                UiHelper.toast(SettingsActivity.this, "Lỗi sao lưu: " + finalErr.getMessage());
-                            } else {
-                                UiHelper.toast(SettingsActivity.this, "Đã lưu bản sao lưu JSON thành công.");
-                            }
-                        }
-                    });
+                    refreshStorageStats();
                 }
-            }).start();
-        } else if (requestCode == REQ_RESTORE_BACKUP) {
-            validateAndConfirmRestore(uri);
+            });
         }
-    }
-
-    private void validateAndConfirmRestore(final Uri uri) {
-        final Dialog busy = UiHelper.showBusyDialog(this, "Đang kiểm tra tệp sao lưu…");
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                String json = null;
-                String summary = null;
-                Exception err = null;
-                try {
-                    json = UiHelper.readUtf8FromUri(SettingsActivity.this, uri);
-                    Map<String, Object> parsed = Backup.validateRawV1(json);
-                    summary = summarizeValidatedBackup(parsed);
-                } catch (Exception e) {
-                    err = e;
-                }
-                final String finalJson = json;
-                final String finalSummary = summary;
-                final Exception finalErr = err;
-                runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        UiHelper.safeDismiss(SettingsActivity.this, busy);
-                        if (isFinishing() || isDestroyed()) {
-                            return;
-                        }
-                        if (finalErr != null || finalJson == null) {
-                            new AlertDialog.Builder(SettingsActivity.this)
-                                    .setTitle("Tệp sao lưu không hợp lệ")
-                                    .setMessage(finalErr != null && finalErr.getMessage() != null
-                                            ? finalErr.getMessage()
-                                            : "Không thể đọc tệp đã chọn.")
-                                    .setPositiveButton("Đóng", null)
-                                    .show();
-                            return;
-                        }
-                        new AlertDialog.Builder(SettingsActivity.this)
-                                .setTitle("Xác nhận khôi phục?")
-                                .setMessage(finalSummary + "\n\nỨng dụng sẽ tự lưu một bản sao lưu dữ liệu hiện tại trước khi thay thế.")
-                                .setNegativeButton("Hủy", null)
-                                .setPositiveButton("Khôi phục", new DialogInterface.OnClickListener() {
-                                    @Override
-                                    public void onClick(DialogInterface dialog, int which) {
-                                        executeRestore(finalJson);
-                                    }
-                                })
-                                .show();
-                    }
-                });
-            }
-        }).start();
-    }
-
-    private void executeRestore(final String jsonText) {
-        final Dialog busy = UiHelper.showBusyDialog(this, "Đang khôi phục dữ liệu và ảnh…");
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                Backup.RestoreResult res = null;
-                Exception err = null;
-                try {
-                    File backupDir = new File(getFilesDir(), "backups");
-                    res = Backup.restoreFromJsonV1(jsonText, app.getStore(), backupDir);
-                } catch (Exception e) {
-                    err = e;
-                }
-                final Backup.RestoreResult finalRes = res;
-                final Exception finalErr = err;
-                runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        UiHelper.safeDismiss(SettingsActivity.this, busy);
-                        if (isFinishing() || isDestroyed()) {
-                            return;
-                        }
-                        if (finalErr != null || finalRes == null) {
-                            new AlertDialog.Builder(SettingsActivity.this)
-                                    .setTitle("Lỗi khôi phục")
-                                    .setMessage(finalErr != null && finalErr.getMessage() != null
-                                            ? finalErr.getMessage()
-                                            : "Không thể khôi phục dữ liệu.")
-                                    .setPositiveButton("Đóng", null)
-                                    .show();
-                            return;
-                        }
-                        app.notifyStateReplaced(finalRes.state);
-                        refreshStorageStats();
-                        String prev = finalRes.preRestoreBackupFile != null
-                                ? finalRes.preRestoreBackupFile.getAbsolutePath()
-                                : "(không có dữ liệu trước đó)";
-                        new AlertDialog.Builder(SettingsActivity.this)
-                                .setTitle("Khôi phục thành công")
-                                .setMessage("Đã khôi phục " + finalRes.restoredPhotos + " ảnh.\nBản sao lưu dữ liệu cũ: " + prev)
-                                .setPositiveButton("Đóng", null)
-                                .show();
-                    }
-                });
-            }
-        }).start();
     }
 
     private void checkForUpdate() {
@@ -732,55 +565,4 @@ public class SettingsActivity extends Activity {
         }
     }
 
-    @SuppressWarnings("unchecked")
-    static String summarizeValidatedBackup(Map<String, Object> parsed) {
-        int projCount = 0;
-        int roomCount = 0;
-        int itemCount = 0;
-        int photoCount = 0;
-        Object projectsObj = parsed != null ? parsed.get("projects") : null;
-        if (projectsObj instanceof List) {
-            List<Object> projects = (List<Object>) projectsObj;
-            projCount = projects.size();
-            for (Object po : projects) {
-                if (!(po instanceof Map)) {
-                    continue;
-                }
-                Object roomsObj = ((Map<String, Object>) po).get("rooms");
-                if (!(roomsObj instanceof List)) {
-                    continue;
-                }
-                List<Object> rooms = (List<Object>) roomsObj;
-                roomCount += rooms.size();
-                for (Object ro : rooms) {
-                    if (!(ro instanceof Map)) {
-                        continue;
-                    }
-                    Object itemsObj = ((Map<String, Object>) ro).get("items");
-                    if (!(itemsObj instanceof List)) {
-                        continue;
-                    }
-                    List<Object> items = (List<Object>) itemsObj;
-                    itemCount += items.size();
-                    for (Object io : items) {
-                        if (!(io instanceof Map)) {
-                            continue;
-                        }
-                        Map<String, Object> im = (Map<String, Object>) io;
-                        if (im.get("before") instanceof List) {
-                            photoCount += ((List<Object>) im.get("before")).size();
-                        }
-                        if (im.get("after") instanceof List) {
-                            photoCount += ((List<Object>) im.get("after")).size();
-                        }
-                    }
-                }
-            }
-        }
-        return "Tệp sao lưu hợp lệ:\n"
-                + "• " + projCount + " dự án\n"
-                + "• " + roomCount + " khu vực\n"
-                + "• " + itemCount + " lỗi\n"
-                + "• " + photoCount + " ảnh";
-    }
 }
