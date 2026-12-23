@@ -270,6 +270,7 @@ static void doBackup() {
   saveNow(); wstring p; if (!saveDialog(freeName(L"Defect-list-backup-", L".json"), L"Bản sao lưu JSON\0*.json\0", L"json", p)) return;
   HCURSOR old = SetCursor(LoadCursor(nullptr, IDC_WAIT)); try { int miss = exportBackup(gState, *gStore, p); SetCursor(old); if (ask(gMain, L"Đã lưu bản sao lưu:\n" + p + (miss ? L"\n\nBỏ qua " + std::to_wstring(miss) + L" ảnh không còn tệp trên máy." : L"") + L"\n\nMở thư mục chứa tệp?", MB_YESNO | MB_ICONINFORMATION) == IDYES) reveal(p); } catch (const AppError& e) { SetCursor(old); errorBox(e.msg); }
 }
+static wstring realPath(const wstring& p);
 static void doRestore() {
   if (!guard()) return; wchar_t b[2048] = L""; OPENFILENAMEW o = {sizeof o}; o.hwndOwner = gMain; o.lpstrFile = b; o.nMaxFile = 2048; o.lpstrFilter = L"Bản sao lưu JSON\0*.json\0"; o.Flags = OFN_FILEMUSTEXIST | OFN_HIDEREADONLY | OFN_NOCHANGEDIR; if (!GetOpenFileNameW(&o)) return;
   HCURSOR wait = LoadCursor(nullptr, IDC_WAIT), old = SetCursor(wait); State in; auto discard = [&] { for (auto& p : in.projects) for (auto& r : p.rooms) for (auto& i : r.items) for (auto* v : {&i.before, &i.after}) for (auto& ph : *v) DeleteFileW(gStore->photoPath(ph).c_str()); };
@@ -279,12 +280,19 @@ static void doRestore() {
   SetCursor(wait); SYSTEMTIME t; GetLocalTime(&t); wchar_t nm[80]; swprintf_s(nm, L"truoc-khoi-phuc-%04d%02d%02d-%02d%02d%02d.json", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond); wstring safe = joinPath(gStore->dir(), nm);
   try { exportBackup(gState, *gStore, safe); } catch (const AppError& e) { discard(); SetCursor(old); errorBox(L"Chưa khôi phục vì không lưu được dữ liệu hiện tại.\n\n" + e.msg); return; }
   State before = gState; gState = in; try { gStore->save(gState); } catch (const AppError& e) { gState = before; discard(); SetCursor(old); errorBox(e.msg); return; }
-  for (auto& p : before.projects) for (auto& r : p.rooms) for (auto& i : r.items) gStore->dropLater(i); gDirty = true; SetCursor(old); gLoading = true; SetWindowTextW(hSearch, L""); ComboBox_SetCurSel(hFilter, 0); gLoading = false; refreshContext(); saveNow(); ask(gMain, L"Đã khôi phục. Dữ liệu trước đó nằm ở:\n" + safe, MB_OK | MB_ICONINFORMATION);
+  for (auto& p : before.projects) for (auto& r : p.rooms) for (auto& i : r.items) gStore->dropLater(i); gDirty = true; SetCursor(old); gLoading = true; SetWindowTextW(hSearch, L""); ComboBox_SetCurSel(hFilter, 0); gLoading = false; refreshContext(); saveNow(); ask(gMain, L"Đã khôi phục. Dữ liệu trước đó nằm ở:\n" + realPath(safe), MB_OK | MB_ICONINFORMATION);
 }
 
 // ---------------------------------------------------------------- settings and updates
 static wstring exePath() { wchar_t b[32768]; DWORD n = GetModuleFileNameW(nullptr, b, 32768); return wstring(b, n); }
 static bool packaged() { typedef LONG(WINAPI * F)(UINT32*, PWSTR); auto f = (F)GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "GetCurrentPackageFullName"); UINT32 n = 0; return f && f(&n, nullptr) == ERROR_INSUFFICIENT_BUFFER; }
+// In the appx edition Windows redirects AppData to a private folder; other programs need the real path.
+static wstring realPath(const wstring& p) {
+  HANDLE h = CreateFileW(p.c_str(), 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, nullptr); if (h == INVALID_HANDLE_VALUE) return p;
+  wchar_t b[2048]; DWORD n = GetFinalPathNameByHandleW(h, b, 2048, 0); CloseHandle(h); if (!n || n >= 2048) return p;
+  wstring s(b, n); return s.compare(0, 8, L"\\\\?\\UNC\\") == 0 ? L"\\\\" + s.substr(8) : s.compare(0, 4, L"\\\\?\\") == 0 ? s.substr(4) : s;
+}
+static wstring dataDirShown() { wstring s = realPath(joinPath(gStore->dir(), L"state.json")); size_t k = s.find_last_of(L'\\'); return k == wstring::npos ? gStore->dir() : s.substr(0, k); }
 #if defined(_M_ARM64)
 static const wchar_t* kArch = L"arm64";
 #elif defined(_M_X64)
@@ -320,7 +328,7 @@ static void installUpdate() {
 static INT_PTR CALLBACK settingsProc(HWND d, UINT m, WPARAM w, LPARAM) {
   auto sync = [&] { EnableWindow(GetDlgItem(d, IDC_CHECK), !gBusy); EnableWindow(GetDlgItem(d, IDC_DOWNLOAD), !gBusy && !gFound.version.empty() && gFile.empty()); EnableWindow(GetDlgItem(d, IDC_INSTALL), !gBusy && !gFile.empty()); };
   if (m == WM_INITDIALOG) {
-    gSettings = d; SetDlgItemTextW(d, IDC_VERSION, (wstring(APP_NAME) + L" " APP_VERSION + L" (" + kArch + (gPortable ? L", bản portable)" : packaged() ? L", bản appx)" : L")")).c_str()); SetDlgItemTextW(d, IDC_DATADIR, gStore->dir().c_str());
+    gSettings = d; SetDlgItemTextW(d, IDC_VERSION, (wstring(APP_NAME) + L" " APP_VERSION + L" (" + kArch + (gPortable ? L", bản portable)" : packaged() ? L", bản appx)" : L")")).c_str()); SetDlgItemTextW(d, IDC_DATADIR, dataDirShown().c_str());
     wchar_t b[64]; swprintf_s(b, L"%.1f MB ảnh", gStore->photoBytes() / 1048576.0); SetDlgItemTextW(d, IDC_PHOTOSIZE, b); if (gPortable) SetDlgItemTextW(d, IDC_INSTALL, L"Mở thư mục tệp đã tải"); sync(); return TRUE;
   }
   if (m == WM_COMMAND) switch (LOWORD(w)) {
@@ -328,7 +336,7 @@ static INT_PTR CALLBACK settingsProc(HWND d, UINT m, WPARAM w, LPARAM) {
     case IDC_DOWNLOAD: gBusy = true; SetDlgItemTextW(d, IDC_UPDATE, L"Đang tải…"); sync(); std::thread(downloadUpdate, gFound).detach(); return TRUE;
     case IDC_INSTALL: installUpdate(); return TRUE;
     case IDC_RELEASES: ShellExecuteW(d, L"open", L"https://github.com/YomiHub-Project/defect-list-app/releases", nullptr, nullptr, SW_SHOWNORMAL); return TRUE;
-    case IDC_OPENDATA: ShellExecuteW(d, L"open", gStore->dir().c_str(), nullptr, nullptr, SW_SHOWNORMAL); return TRUE;
+    case IDC_OPENDATA: ShellExecuteW(d, L"open", dataDirShown().c_str(), nullptr, nullptr, SW_SHOWNORMAL); return TRUE;
     case IDOK: case IDCANCEL: gSettings = nullptr; EndDialog(d, 0); return TRUE;
   }
   if (m == WM_APP) { sync(); return TRUE; } return FALSE;
@@ -354,7 +362,7 @@ static void createControls() {
   for (auto* t : {L"Tất cả", L"Chưa có ảnh"}) ComboBox_AddString(hFilter, t); for (auto* t : kStatuses) { ComboBox_AddString(hFilter, t); ComboBox_AddString(hItemStatus, t); } ComboBox_SetCurSel(hFilter, 0);
   for (auto* t : {L"Văn Lang", L"Avalno", L"Gia An", L"Nhà thầu khác"}) ComboBox_AddString(hContractor, t);
   SendMessageW(hSearch, EM_SETCUEBANNER, TRUE, (LPARAM)L"Tìm mã lỗi, nội dung, nhà thầu, ghi chú (Ctrl+F)"); ListView_SetExtendedListViewStyle(hList, LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER | LVS_EX_LABELTIP);
-  const wchar_t* cols[] = {L"Mã lỗi", L"Nội dung lỗi", L"Nhà thầu", L"Trạng thái", L"Ảnh trước / sau"}; for (int k = 0; k < 5; k++) { LVCOLUMNW c = {LVCF_TEXT | LVCF_WIDTH}; c.pszText = (wchar_t*)cols[k]; c.cx = 80; ListView_InsertColumn(hList, k, &c); }
+  const wchar_t* cols[] = {L"Mã lỗi", L"Nội dung lỗi", L"Nhà thầu", L"Trạng thái", L"Ảnh"}; for (int k = 0; k < 5; k++) { LVCOLUMNW c = {LVCF_TEXT | LVCF_WIDTH}; c.pszText = (wchar_t*)cols[k]; c.cx = 80; ListView_InsertColumn(hList, k, &c); }
 }
 static BOOL CALLBACK setFont(HWND h, LPARAM) { if (GetParent(h) == gMain) SendMessageW(h, WM_SETFONT, (WPARAM)gFont, TRUE); return TRUE; }
 static void place(HWND h, int x, int y, int w, int ht) { SetWindowPos(h, nullptr, x, y, std::max(1, w), std::max(1, ht), SWP_NOZORDER | SWP_NOACTIVATE); }
@@ -368,7 +376,7 @@ static void arrange() {
   lab(lx, y, w, L"Tầng / phòng / khu vực"); place(hRoom, lx, y, w - S(36), S(300)); place(IDM_ROOM_NEW, lx + w - S(30), y - 1, S(30), S(28)); y += S(32); place(IDM_ROOM_RENAME, lx, y, S(80), S(26)); place(IDM_ROOM_DELETE, lx + S(88), y, S(100), S(26)); y += S(36);
   lab(lx, y, w, L"Ngày kiểm tra"); place(hDate, lx, y, w, S(28)); y += S(38); lab(lx, y, w, L"Nhập danh sách lỗi"); y -= S(4); lab(lx, y, w, L"Mỗi dòng là một lỗi. Dán từ Zalo, Excel, ghi chú.", false); int bot = gLeft.bottom - p - S(38); place(hSource, lx, y, w, bot - y - S(8)); place(IDM_ADD, lx, bot, w, S(38));
   int mx = gLeft.right + g, mw = gRight.left - g - mx; y = top + g; gStatsRect = {mx, y, mx + mw, y + S(82)}; y = gStatsRect.bottom + S(10); int fw = S(150); place(hSearch, mx, y, mw - fw - S(8), S(27)); place(hFilter, mx + mw - fw, y, fw, S(300)); y += S(36); place(hList, mx, y, mw, H - y);
-  int rest = mw - S(64) - S(110) - S(120) - S(98) - GetSystemMetrics(SM_CXVSCROLL) - S(4), wd[] = {S(64), std::max(S(120), rest), S(110), S(120), S(98)}; for (int k = 0; k < 5; k++) ListView_SetColumnWidth(hList, k, wd[k]);
+  int rest = mw - S(56) - S(84) - S(108) - S(52) - GetSystemMetrics(SM_CXVSCROLL) - S(4), wd[] = {S(56), std::max(S(120), rest), S(84), S(108), S(52)}; for (int k = 0; k < 5; k++) ListView_SetColumnWidth(hList, k, wd[k]);
   int rx = gRight.left + p; w = rw - 2 * p; y = gRight.top + S(34); int avail = gRight.bottom - y - p - (S(22) * 5 + S(34) * 2 + S(8) * 4), th = std::max(S(44), avail * 18 / 100), sh = std::max(S(54), avail * 32 / 100), nh = std::max(S(36), avail - th - 2 * sh);
   place(hText, rx, y, w, th); y += th + S(8); int half = (w - S(8)) / 2, y2 = y; lab(rx, y, half, L"Nhà thầu"); lab(rx + half + S(8), y2, half, L"Trạng thái"); place(hContractor, rx, y, half, S(300)); place(hItemStatus, rx + half + S(8), y, half, S(300)); y += S(34);
   auto photos = [&](const wchar_t* t, int id, HWND st) { place(id, rx + w - S(100), y - S(3), S(100), S(24)); lab(rx, y, w - S(110), t); place(st, rx, y, w, sh); y += sh + S(8); }; photos(L"Ảnh hiện trạng", IDM_PHOTO_BEFORE, hBefore); photos(L"Ảnh tái kiểm", IDM_PHOTO_AFTER, hAfter);

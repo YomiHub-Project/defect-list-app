@@ -1,4 +1,4 @@
-# Biên dịch bản Windows. Dùng: powershell -ExecutionPolicy Bypass -File windows\build_windows.ps1 [-Arch x64,x86,arm64] [-Version 0.0.1]
+﻿# Biên dịch bản Windows. Dùng: powershell -ExecutionPolicy Bypass -File windows\build_windows.ps1 [-Arch x64,x86,arm64] [-Version 0.0.1]
 param([string[]]$Arch = @('x64','x86','arm64'), [string]$Version = '0.0.1', [string]$Out = "$PSScriptRoot\..\build\windows")
 $ErrorActionPreference = 'Stop'
 $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath

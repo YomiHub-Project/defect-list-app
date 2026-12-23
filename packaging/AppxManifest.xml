@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap rescap">
+  <Identity Name="YomiHub.YomiDefectList" Publisher="CN=Yomi-Project" Version="@VERSION@.0" ProcessorArchitecture="@ARCH@"/>
+  <Properties>
+    <DisplayName>Yomi-Defect List App</DisplayName>
+    <PublisherDisplayName>Yomi-Project</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>Ghi lỗi kiểm tra công trình, kèm ảnh và báo cáo. Hoạt động không cần mạng.</Description>
+  </Properties>
+  <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
+  <Resources><Resource Language="vi-VN"/></Resources>
+  <Applications>
+    <Application Id="YomiDefectList" Executable="YomiDefectList.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Yomi-Defect List App" Description="Yomi-Defect List App" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" Square310x310Logo="Assets\Square310x310Logo.png" ShortName="Yomi-Defect"/>
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#0E1428"/>
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+  <Capabilities><Capability Name="internetClient"/><rescap:Capability Name="runFullTrust"/></Capabilities>
+</Package>
