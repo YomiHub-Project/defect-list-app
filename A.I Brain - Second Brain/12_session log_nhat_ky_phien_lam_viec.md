@@ -10,6 +10,13 @@ Thêm mục mới lên đầu, theo mẫu:
 - Còn lại:
 ```
 
+## 2026-12-23: Quy tắc đẩy thẳng lên GitHub
+
+- Yêu cầu: mỗi lần cập nhật đều đẩy thẳng lên GitHub, chỉ làm khác khi người dùng yêu cầu khác.
+- Đã làm: ghi quy tắc vào tệp 00, 02, 07, 09, `CLAUDE.md` và `AGENTS.md`; bỏ các bước pull request và chờ duyệt trước đây. Không đổi code ứng dụng.
+- Kiểm tra: đã rà lại để không còn hướng dẫn trái với quy tắc này.
+- Còn lại: không có.
+
 ## 2026-12-23: Lập Second Brain
 
 - Yêu cầu: lưu toàn bộ tính năng, thiết lập vào thư mục này; mỗi lần cập nhật phải đọc các tệp.

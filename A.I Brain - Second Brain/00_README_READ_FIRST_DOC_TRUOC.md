@@ -5,10 +5,11 @@ Thư mục này là bộ nhớ chung của dự án **Defect List**, dành cho c
 ## Quy tắc bắt buộc
 
 1. **Trước mỗi lần cập nhật repo**, đọc tất cả các tệp 00 đến 15 trong thư mục này.
-2. **Sau khi thay đổi**, cập nhật các tệp liên quan trong cùng pull request, và thêm một mục vào tệp 12 (nhật ký).
-3. Nếu tài liệu khác với code thì code đúng. Sửa lại tài liệu ngay.
-4. Chỉ ghi điều đã kiểm chứng. Điều chưa biết thì ghi "Chưa xác định", không đoán.
-5. Không ghi mật khẩu, khóa API, bản sao lưu hoặc ảnh hiện trường vào đây.
+2. **Sau khi thay đổi**, cập nhật các tệp liên quan trong cùng lần đẩy lên GitHub, và thêm một mục vào tệp 12 (nhật ký).
+3. **Đẩy thẳng lên nhánh `main` trên GitHub sau mỗi lần cập nhật**, không cần hỏi lại hay tạo pull request. Chỉ làm khác khi người dùng yêu cầu khác.
+4. Nếu tài liệu khác với code thì code đúng. Sửa lại tài liệu ngay.
+5. Chỉ ghi điều đã kiểm chứng. Điều chưa biết thì ghi "Chưa xác định", không đoán.
+6. Không ghi mật khẩu, khóa API, bản sao lưu hoặc ảnh hiện trường vào đây.
 
 Quy tắc này cũng nằm trong `CLAUDE.md` và `AGENTS.md` ở thư mục gốc để công cụ A.I tự nạp.
 

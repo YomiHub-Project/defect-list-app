@@ -3,12 +3,14 @@
 ## Khi cập nhật ứng dụng
 
 1. Đọc tất cả các tệp 00 đến 15 trong thư mục này.
-2. Lấy code mới nhất từ `main` và tạo nhánh riêng.
+2. Lấy code mới nhất từ `main`.
 3. Sửa code trong phạm vi yêu cầu.
 4. Kiểm tra theo tệp 05.
 5. Cập nhật tài liệu liên quan và thêm mục vào tệp 12.
-6. Tạo pull request, ghi rõ thay đổi và kết quả kiểm tra.
-7. Gộp vào `main` sau khi người phụ trách duyệt.
+6. Commit, ghi rõ thay đổi, rồi đẩy thẳng lên `main`. Không dùng force-push.
+7. Báo cho người dùng đã thay đổi gì và kết quả kiểm tra.
+
+Chỉ dùng nhánh riêng, pull request hoặc chờ duyệt khi người dùng yêu cầu.
 
 ## Khi kiểm tra hiện trường bằng app
 
