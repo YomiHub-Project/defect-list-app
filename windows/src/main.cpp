@@ -46,7 +46,7 @@ static bool saveNow() {
   KillTimer(gMain, T_SAVE);
   if (!gDirty) return true;
   try { gStore->save(gState); gDirty = false; status(L"✓ Đã lưu trên máy này"); return true; }
-  catch (const AppError& e) { status(L"Không thể lưu – hãy sao lưu ngay. " + toLf(e.msg).substr(0, 120), true); return false; }
+  catch (const AppError& e) { status(L"Không thể lưu – hãy sao lưu ngay. " + toLf(e.msg).substr(0, 120), true); SetTimer(gMain, T_SAVE, 3000, nullptr); return false; }  // keep trying
 }
 static void touch(bool now = false) { if (gStore->readOnly) return; gDirty = true; status(L"Đang lưu…"); if (now) saveNow(); else SetTimer(gMain, T_SAVE, 600, nullptr); }
 static bool guard() { if (!gStore->readOnly) return true; errorBox(L"Ứng dụng đang ở chế độ chỉ xem vì không đọc được dữ liệu. Không có thay đổi nào được ghi."); return false; }
@@ -376,7 +376,7 @@ static void arrange() {
   lab(lx, y, w, L"Tầng / phòng / khu vực"); place(hRoom, lx, y, w - S(36), S(300)); place(IDM_ROOM_NEW, lx + w - S(30), y - 1, S(30), S(28)); y += S(32); place(IDM_ROOM_RENAME, lx, y, S(80), S(26)); place(IDM_ROOM_DELETE, lx + S(88), y, S(100), S(26)); y += S(36);
   lab(lx, y, w, L"Ngày kiểm tra"); place(hDate, lx, y, w, S(28)); y += S(38); lab(lx, y, w, L"Nhập danh sách lỗi"); y -= S(4); lab(lx, y, w, L"Mỗi dòng là một lỗi. Dán từ Zalo, Excel, ghi chú.", false); int bot = gLeft.bottom - p - S(38); place(hSource, lx, y, w, bot - y - S(8)); place(IDM_ADD, lx, bot, w, S(38));
   int mx = gLeft.right + g, mw = gRight.left - g - mx; y = top + g; gStatsRect = {mx, y, mx + mw, y + S(82)}; y = gStatsRect.bottom + S(10); int fw = S(150); place(hSearch, mx, y, mw - fw - S(8), S(27)); place(hFilter, mx + mw - fw, y, fw, S(300)); y += S(36); place(hList, mx, y, mw, H - y);
-  int rest = mw - S(56) - S(84) - S(108) - S(52) - GetSystemMetrics(SM_CXVSCROLL) - S(4), wd[] = {S(56), std::max(S(120), rest), S(84), S(108), S(52)}; for (int k = 0; k < 5; k++) ListView_SetColumnWidth(hList, k, wd[k]);
+  int rest = mw - S(56) - S(84) - S(124) - S(52) - GetSystemMetrics(SM_CXVSCROLL) - S(4), wd[] = {S(56), std::max(S(120), rest), S(84), S(124), S(52)}; for (int k = 0; k < 5; k++) ListView_SetColumnWidth(hList, k, wd[k]);
   int rx = gRight.left + p; w = rw - 2 * p; y = gRight.top + S(34); int avail = gRight.bottom - y - p - (S(22) * 5 + S(34) * 2 + S(8) * 4), th = std::max(S(44), avail * 18 / 100), sh = std::max(S(54), avail * 32 / 100), nh = std::max(S(36), avail - th - 2 * sh);
   place(hText, rx, y, w, th); y += th + S(8); int half = (w - S(8)) / 2, y2 = y; lab(rx, y, half, L"Nhà thầu"); lab(rx + half + S(8), y2, half, L"Trạng thái"); place(hContractor, rx, y, half, S(300)); place(hItemStatus, rx + half + S(8), y, half, S(300)); y += S(34);
   auto photos = [&](const wchar_t* t, int id, HWND st) { place(id, rx + w - S(100), y - S(3), S(100), S(24)); lab(rx, y, w - S(110), t); place(st, rx, y, w, sh); y += sh + S(8); }; photos(L"Ảnh hiện trạng", IDM_PHOTO_BEFORE, hBefore); photos(L"Ảnh tái kiểm", IDM_PHOTO_AFTER, hAfter);

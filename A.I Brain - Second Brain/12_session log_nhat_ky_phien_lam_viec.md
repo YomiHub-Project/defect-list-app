@@ -10,6 +10,13 @@ Thêm mục mới lên đầu, theo mẫu:
 - Còn lại:
 ```
 
+## 2026-12-23: Yomi-Defect List App 0.0.1, bản native Android và Windows
+
+- Yêu cầu: làm ứng dụng native dùng offline cho Android 6+ và Windows 7+, có mục Cài Đặt Ứng Dụng và cập nhật, logo mới, thử trên máy ảo, máy thật và Windows, có ảnh và video.
+- Đã làm: thêm `android/`, `windows/`, `packaging/`, bộ logo; sửa ba vấn đề của bản web (tệp 04). Chi tiết ở `TECHNICAL_UPDATE_NOTES.md`.
+- Kiểm tra: bảng kết quả ở tệp 05, bằng chứng ở `tests/test app/`.
+- Còn lại: thử trên Windows 7 và ARM64 thật; bản web chưa dùng được khi mất mạng.
+
 ## 2026-12-23: Viết lại README
 
 - Yêu cầu: viết lại README theo mẫu Standard của The Documentation Compendium.

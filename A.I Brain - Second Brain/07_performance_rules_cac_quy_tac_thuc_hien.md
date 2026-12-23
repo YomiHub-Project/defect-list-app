@@ -12,10 +12,11 @@
 2. Giao diện và báo cáo dùng tiếng Việt.
 3. Không làm mất dữ liệu đang có trên máy người dùng; giữ tương thích với bản sao lưu version 1.
 4. Thao tác xóa phải có bước xác nhận.
-5. Ưu tiên dùng trên điện thoại: nút chính cao tối thiểu 44 px.
-6. Dữ liệu người dùng đưa vào HTML phải qua `esc()` hoặc `textContent`.
+5. Repo công khai: không đưa khóa ký, chứng thư, số seri điện thoại hoặc thông tin cá nhân vào mã, ảnh hay video.
+6. Ưu tiên dùng trên điện thoại: nút chính cao tối thiểu 44 px.
+7. Dữ liệu người dùng đưa vào HTML phải qua `esc()` hoặc `textContent`.
 
-## Đề xuất về hiệu năng, chưa áp dụng
+## Hiệu năng
 
-- Chờ người dùng ngừng gõ rồi mới lưu.
-- Lưu ảnh tách khỏi phần chữ để không ghi lại ảnh mỗi lần sửa.
+- Hai bản native lưu ảnh thành tệp riêng, nên sửa chữ không ghi lại ảnh. Bản web vẫn lưu chung một bản ghi.
+- Mọi bản đều chờ ngừng gõ một lúc rồi mới ghi, và ghi ngay khi đóng hoặc chuyển ra nền.

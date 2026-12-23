@@ -2,11 +2,11 @@
 
 ## Khi cập nhật ứng dụng
 
-1. Đọc tất cả các tệp 00 đến 15 trong thư mục này.
+1. Đọc tất cả các tệp 00 đến 16 trong thư mục này.
 2. Lấy code mới nhất từ `main`.
 3. Sửa code trong phạm vi yêu cầu.
 4. Kiểm tra theo tệp 05.
-5. Cập nhật tài liệu liên quan và thêm mục vào tệp 12.
+5. Cập nhật tài liệu liên quan, `TECHNICAL_UPDATE_NOTES.md` và thêm mục vào tệp 12.
 6. Commit, ghi rõ thay đổi, rồi đẩy thẳng lên `main`. Không dùng force-push.
 7. Báo cho người dùng đã thay đổi gì và kết quả kiểm tra.
 

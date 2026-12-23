@@ -2,23 +2,42 @@
   <img width="120" height="120" src="icon.png" alt="Logo Defect List">
 </p>
 
-<h3 align="center">Defect List – Kiểm tra hiện trường</h3>
+<h3 align="center">Yomi-Defect List App</h3>
 
 <div align="center">
 
-  ![Trạng thái](https://img.shields.io/badge/tr%E1%BA%A1ng_th%C3%A1i-%C4%91ang_ph%C3%A1t_tri%E1%BB%83n-success.svg)
+  [![Tải về](https://img.shields.io/github/v/release/YomiHub-Project/defect-list-app?label=t%E1%BA%A3i%20v%E1%BB%81)](https://github.com/YomiHub-Project/defect-list-app/releases)
+  ![Nền tảng](https://img.shields.io/badge/Android%206.0%2B%20%7C%20Windows%207%2B-native-087f72.svg)
   ![Ngôn ngữ](https://img.shields.io/badge/ng%C3%B4n_ng%E1%BB%AF-ti%E1%BA%BFng_Vi%E1%BB%87t-blue.svg)
-  ![Kho riêng tư](https://img.shields.io/badge/kho-ri%C3%AAng_t%C6%B0-lightgrey.svg)
 
 </div>
 
 ---
 
-<p align="center">Web app ghi lỗi khi kiểm tra công trình: nhập danh sách lỗi, đính ảnh, tái kiểm và xuất báo cáo.
+<p align="center">Ghi lỗi khi kiểm tra công trình: nhập danh sách lỗi, đính ảnh, tái kiểm và xuất báo cáo. Ứng dụng native, dùng được khi không có mạng.
     <br>
 </p>
 
+<p align="center"><img width="760" src="docs/images/windows.png" alt="Bản Windows"></p>
+<p align="center"><img width="250" src="docs/images/android-tong-quan.png" alt="Bản Android: tổng quan"> <img width="250" src="docs/images/android-chi-tiet.png" alt="Bản Android: chi tiết lỗi"> <img width="250" src="docs/images/android-xuat.png" alt="Bản Android: xuất báo cáo"></p>
+
+## ⬇️ Tải về <a name = "download"></a>
+Vào trang **[Releases](https://github.com/YomiHub-Project/defect-list-app/releases)** và chọn tệp hợp với máy:
+
+| Máy của bạn | Tệp |
+|---|---|
+| Điện thoại, máy tính bảng Android 6.0 trở lên | `Yomi-Defect-List-App-0.0.1.apk` |
+| Windows 7 SP1 trở lên, cài đặt bình thường | `Yomi-Defect-List-App-0.0.1-setup.exe` |
+| Windows, chạy ngay không cài (USB) | `…-portable-x64.zip`, `…-portable-x86.zip` hoặc `…-portable-arm64.zip` |
+| Windows 10 1809 trở lên, gói ứng dụng | `…-windows.appxbundle` |
+
+- `setup.exe` tự chọn đúng bản cho máy và không cần quyền quản trị. Nếu không chắc, hãy dùng tệp này.
+- Ứng dụng ký bằng chứng thư tự tạo, nên Windows có thể hiện cảnh báo SmartScreen. Tệp `.appxbundle` chỉ cài được trên máy đã tin cậy chứng thư Yomi-Project.
+- Android sẽ hỏi quyền cài ứng dụng từ nguồn ngoài cửa hàng.
+- Đối chiếu mã của tệp tải về với `SHA256SUMS.txt` trên cùng trang.
+
 ## 📝 Mục lục
+- [Tải về](#download)
 - [Giới thiệu](#about)
 - [Bắt đầu](#getting_started)
 - [Kiểm tra](#tests)
@@ -31,47 +50,29 @@
 - [Ghi nhận](#acknowledgement)
 
 ## 🧐 Giới thiệu <a name = "about"></a>
-Defect List thay việc ghi lỗi rời rạc trong Zalo, Excel hoặc ghi chú bằng một danh sách thống nhất. Mỗi lỗi có mã riêng trong khu vực, ảnh hiện trạng, ảnh tái kiểm, nhà thầu, ghi chú và trạng thái. Lỗi được sắp xếp theo dự án và khu vực (tầng, phòng), rồi xuất thành báo cáo kèm ảnh.
+Yomi-Defect List App thay việc ghi lỗi rời rạc trong Zalo, Excel hoặc ghi chú bằng một danh sách thống nhất. Mỗi lỗi có mã riêng trong khu vực, ảnh hiện trạng, ảnh tái kiểm, nhà thầu, ghi chú và trạng thái. Lỗi được sắp xếp theo dự án và khu vực (tầng, phòng), rồi xuất thành báo cáo PDF, Excel, HTML hoặc ZIP.
 
-App chạy hoàn toàn trong trình duyệt, không có máy chủ hay đăng nhập. **Dữ liệu và ảnh chỉ nằm trên thiết bị đang dùng, không tự đồng bộ sang máy khác.** Hãy tải bản sao lưu JSON thường xuyên và dùng bản đó khi cần chuyển máy.
+Không có máy chủ hay đăng nhập. **Dữ liệu và ảnh chỉ nằm trên thiết bị đang dùng, không tự đồng bộ sang máy khác.** Hãy sao lưu JSON thường xuyên và dùng bản đó khi cần chuyển máy; bản Android, Windows và web đọc được bản sao lưu của nhau.
 
 ## 🏁 Bắt đầu <a name = "getting_started"></a>
-Các bước dưới đây giúp bạn chạy app trên máy để phát triển và kiểm tra. Xem [Triển khai](#deployment) để đưa app lên site thật.
-
-### Yêu cầu
-Cần Git, Python 3 và một trình duyệt hiện đại. Không cần cài thư viện hay build.
-
-```bash
-git --version
-python3 --version
-```
-
-### Cài đặt
-Tải code về máy (tài khoản GitHub phải có quyền truy cập kho này):
+Người dùng chỉ cần [tải về](#download). Phần này dành cho người phát triển.
 
 ```bash
 git clone https://github.com/YomiHub-Project/defect-list-app.git
-cd defect-list-app
 ```
 
-Chạy máy chủ web trên máy:
+| Bản | Thư mục | Cách dựng |
+|---|---|---|
+| Android (Java, không Gradle) | `android/` | `powershell -File android\build_android.ps1` |
+| Windows (C++17, Win32) | `windows/`, `packaging/` | `powershell -File windows\build_windows.ps1`, rồi `packaging\package.ps1` |
+| Web | thư mục gốc | Không cần dựng: `python3 -m http.server 8000` |
 
-```bash
-python3 -m http.server 8000
-```
-
-Mở http://localhost:8000. Để dùng thử, dán ba dòng sau vào ô **Nhập danh sách lỗi** rồi bấm **Thêm danh sách lỗi**:
-
-```text
-Hở len chân tường
-Bong mép giấy dán tường
-Nẹp WC chưa hoàn thiện
-```
-
-App sẽ tạo ba lỗi có mã DF001, DF002 và DF003.
+Yêu cầu và cách ký xem [tệp 03](A.I%20Brain%20-%20Second%20Brain/03_build_release_xay_dung_ban_phat_hanh.md).
 
 ## 🔧 Kiểm tra <a name = "tests"></a>
-Kho chưa có kiểm thử tự động hoặc kiểm tra kiểu code. Trước khi cập nhật, hãy kiểm tra bằng tay theo [danh sách kiểm tra](A.I%20Brain%20-%20Second%20Brain/05_testing_kiem_tra.md).
+- Lõi Android: `powershell -File android\tests\run_tests.ps1`
+- Lõi Windows: `YomiDefectList.exe --selftest <thư mục>`
+- Kết quả, ảnh và video thử từng tính năng: [`tests/test app`](tests/test%20app). Dữ liệu trong đó là dữ liệu giả.
 
 ## 🎈 Cách sử dụng <a name="usage"></a>
 1. Chọn hoặc tạo **dự án**, **khu vực** và ngày kiểm tra.
@@ -79,18 +80,14 @@ Kho chưa có kiểm thử tự động hoặc kiểm tra kiểu code. Trước 
 3. Chụp hoặc chọn ảnh hiện trạng, điền nhà thầu.
 4. Cập nhật trạng thái: *Chưa xử lý*, *Đã xử lý*, *Tái kiểm đạt* hoặc *Tái kiểm chưa đạt*.
 5. Khi tái kiểm, đính ảnh sau khắc phục và ghi chú kết quả.
-6. Xuất báo cáo: chọn **Xem / In PDF** hoặc **Tải HTML**.
-7. Bấm **⚙** để tải bản sao lưu JSON.
-
-> [!WARNING]
-> - Chỉ mở app ở **một tab**. Nếu mở hai tab, tab lưu sau sẽ ghi đè dữ liệu của tab lưu trước.
-> - Khôi phục bản sao lưu sẽ **thay toàn bộ** dữ liệu đang có, không gộp.
-> - App chưa mở được khi mất mạng.
+6. Xuất báo cáo PDF, Excel, HTML hoặc ZIP; chia sẻ hoặc in ngay.
+7. **Sao lưu JSON** thường xuyên. **Khôi phục JSON** thay toàn bộ dữ liệu đang có; bản native tự lưu dữ liệu cũ trước khi thay.
+8. **Cài Đặt Ứng Dụng**: xem phiên bản, kiểm tra và tải bản cập nhật.
 
 Xem đầy đủ tại [Tính năng và thiết lập](A.I%20Brain%20-%20Second%20Brain/13_tool_and_application_features_tinh_nang_cong_cu_ung_dung.md).
 
 ## 🚀 Triển khai <a name = "deployment"></a>
-Đưa năm tệp sau lên một máy chủ web tĩnh, giữ chúng trong cùng thư mục:
+Bản native: tải lên Releases theo [tệp 03](A.I%20Brain%20-%20Second%20Brain/03_build_release_xay_dung_ban_phat_hanh.md). Bản web: đưa năm tệp sau lên một máy chủ web tĩnh, giữ chúng trong cùng thư mục:
 
 ```text
 index.html  app.js  style.css  manifest.json  icon.png
@@ -101,17 +98,17 @@ index.html  app.js  style.css  manifest.json  icon.png
 - Nhắc người dùng tải bản sao lưu trước khi phát hành bản mới.
 
 ## ⛏️ Công nghệ sử dụng <a name = "built_using"></a>
-- HTML, CSS và JavaScript thuần - Giao diện và logic
-- [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) - Lưu dữ liệu và ảnh trên thiết bị
-- [Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) - Thu nhỏ và nén ảnh
-- [Web App Manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest) - Thêm app vào màn hình chính
+- Android: Java và Android SDK, không thư viện ngoài
+- Windows: C++17, Win32, GDI, WIC, WinHTTP, không thư viện ngoài
+- Web: HTML, CSS, JavaScript thuần, IndexedDB, Canvas
 
 ## 📌 Việc cần làm <a name = "todo"></a>
-- [ ] Ngăn mất dữ liệu khi đọc bộ nhớ bị lỗi lúc mở app
-- [ ] Ngăn hai tab ghi đè dữ liệu của nhau
-- [ ] Giảm lượng dữ liệu phải lưu lại mỗi lần gõ
-- [ ] Mở được app khi mất mạng
-- [ ] Đổi tên và xóa dự án
+- [x] Ngăn mất dữ liệu khi đọc bộ nhớ bị lỗi lúc mở app
+- [x] Ngăn hai tab ghi đè dữ liệu của nhau
+- [x] Giảm lượng dữ liệu phải lưu lại mỗi lần gõ
+- [x] Dùng được khi mất mạng, đổi tên và xóa dự án (bản native)
+- [ ] Bản web: mở được khi mất mạng, đổi tên và xóa dự án
+- [ ] Kiểm thử trên máy Windows 7 và máy Windows ARM64 thật
 
 Chi tiết nằm trong [Bài học kỹ thuật](A.I%20Brain%20-%20Second%20Brain/04_technical_lesson_bai_hoc_ky_thuat.md).
 

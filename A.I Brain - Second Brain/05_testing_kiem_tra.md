@@ -1,22 +1,81 @@
 # 05. Kiểm tra
 
-Repo chưa có kiểm thử tự động. Kiểm tra bằng tay, hoặc bằng script Playwright tạm thời, theo danh sách dưới đây.
+## Cách chạy
 
-## Danh sách kiểm tra
+```powershell
+powershell -File android\tests\run_tests.ps1        # lõi Android
+YomiDefectList.exe --selftest <thư mục>              # lõi Windows
+python "tests/test app/kich-ban/win.py" x64          # giao diện Windows
+python "tests/test app/kich-ban/parts.py" partA note9 # giao diện Android, từ partA đến partG
+```
 
-- [ ] Mở lần đầu có "Dự án mẫu" và "Khu vực chung".
-- [ ] Tạo dự án, tạo khu vực, đổi tên khu vực, xóa khu vực; không xóa được khu vực cuối cùng.
-- [ ] Dán nhiều dòng: bỏ dòng trống, mã tăng DF001, DF002…
-- [ ] Xóa một lỗi rồi thêm lỗi mới: mã cũ không được dùng lại.
-- [ ] Chọn ảnh, xem phóng to, xóa ảnh.
-- [ ] Chọn trạng thái tái kiểm thì ngày tái kiểm tự điền hôm nay.
-- [ ] Tìm kiếm và từng bộ lọc.
-- [ ] Báo cáo: khu vực, toàn dự án, các lỗi đang lọc; xem/in và tải HTML.
-- [ ] Sao lưu, khôi phục; tệp sai bị từ chối.
-- [ ] Tải lại trang, dữ liệu còn nguyên.
-- [ ] Nhập `<b>` vào nội dung lỗi: báo cáo hiện đúng chữ, không thành định dạng.
-- [ ] Điện thoại thật: chụp ảnh, in PDF, thêm vào màn hình chính.
+Sửa đường dẫn trong kịch bản cho hợp với máy. Chỉ dùng dữ liệu giả. Trước khi đưa ảnh, video lên repo công khai, chạy `sach.py` và **tự xem lại từng video**.
 
-## Lần chạy gần nhất: 2026-12-23
+## Trước khi phát hành
 
-Chạy bằng Chromium, khung 390 × 844. Các mục đều đạt, **trừ những phần chưa kiểm tra**: phóng to và xóa ảnh, bộ lọc theo trạng thái, báo cáo toàn dự án, và toàn bộ mục điện thoại thật.
+- [ ] Mọi mục trong bảng dưới đạt trên **đúng tệp sẽ phát hành**; đổi một dòng mã là phải dựng và thử lại.
+- [ ] Bản sao lưu của bản này mở được ở bản kia (Android, Windows, web).
+- [ ] Cài bản mới đè lên bản cũ, dữ liệu còn nguyên.
+- [ ] Nút cập nhật thấy bản mới và tải được.
+- [ ] Bản web: mở lại còn dữ liệu, hai tab không ghi đè nhau, `<b>` trong nội dung lỗi hiện đúng chữ trong báo cáo.
+
+## Lần chạy gần nhất
+
+Thử ngày 2026-12-23 trên đúng các tệp phát hành, bằng dữ liệu giả.
+
+**Windows 11, x64**
+
+| Mục | Portable x64 | Portable x86 | setup.exe | .appxbundle |
+|---|---|---|---|---|
+| Mở ứng dụng | Đạt | Đạt | Đạt | Đạt |
+| Không xóa dự án cuối cùng | Đạt | Đạt | Đạt | Đạt |
+| Thêm, đổi tên dự án | Đạt | Đạt | Đạt | Đạt |
+| Thêm khu vực, bản nháp tự lưu | Đạt | Đạt | Đạt | Đạt |
+| Thêm 3 lỗi, bỏ dòng trống | Đạt | Đạt | Đạt | Đạt |
+| Sửa trạng thái, nhà thầu, ghi chú; ngày tái kiểm là hôm nay | Đạt | Đạt | Đạt | Đạt |
+| Chọn nhiều ảnh, xoay EXIF, cạnh dài 1600 px | Đạt | Đạt | Đạt | Đạt |
+| Xem ảnh lớn | Đạt | Đạt | Đạt | Đạt |
+| Xóa ảnh có xác nhận, xóa cả tệp | Đạt | Đạt | Đạt | Đạt |
+| Xóa lỗi; mã đã xóa không dùng lại | Đạt | Đạt | Đạt | Đạt |
+| Khôi phục có xác nhận, tự lưu dữ liệu cũ | Đạt | Đạt | Đạt | Đạt |
+| Tìm theo mã; lọc theo trạng thái | Đạt | Đạt | Đạt | Đạt |
+| Xuất pdf | Đạt | Đạt | Đạt | Đạt |
+| Xuất xlsx | Đạt | Đạt | Đạt | Đạt |
+| Xuất html | Đạt | Đạt | Đạt | Đạt |
+| Xuất zip | Đạt | Đạt | Đạt | Đạt |
+| Bản sao lưu trùng khớp bản đã khôi phục (cả ảnh) | Đạt | Đạt | Đạt | Đạt |
+| Tệp dữ liệu bị chương trình khác giữ: tự lưu lại khi được nhả | Đạt | Đạt | Đạt | Đạt |
+| Cài Đặt Ứng Dụng; kiểm tra cập nhật có trả lời | Đạt | Đạt | Đạt | Đạt |
+| Mở lần hai không tạo bản thứ hai | Đạt | Đạt | Đạt | Đạt |
+| Đóng cửa sổ thì lưu ngay | Đạt | Đạt | Đạt | Đạt |
+| Mở lại còn đủ dữ liệu | Đạt | Đạt | Đạt | Đạt |
+| Tệp dữ liệu hỏng: mở bản dự phòng, giữ tệp hỏng | Đạt | Đạt | Đạt | Đạt |
+| Không văng trong suốt lượt thử | Đạt | Đạt | Đạt | Đạt |
+| Cài im lặng, không cần quyền quản trị | – | – | Đạt | Đạt |
+| Cài đè khi ứng dụng đang mở, dữ liệu còn nguyên | – | – | Đạt | Chưa thử |
+| Gỡ sạch chương trình | – | – | Đạt, giữ dữ liệu | Đạt |
+
+**Android**
+
+| Mục | Android 6 (máy ảo) | Android 14 (máy ảo) | Note 9, Android 10 |
+|---|---|---|---|
+| Mở ứng dụng | Đạt | Đạt | Đạt |
+| Không xóa dự án cuối cùng | Đạt | Đạt | Đạt |
+| Thêm dự án | Đạt | Đạt | Đạt |
+| Đổi tên dự án | Đạt | Đạt | Đạt |
+| Thêm khu vực | Đạt | Đạt | Đạt |
+| Bản nháp còn sau khi tắt hẳn ứng dụng | Đạt | Đạt | Đạt |
+| Thêm 3 lỗi, bỏ dòng trống | Đạt | Đạt | Đạt |
+| Không văng trong suốt lượt thử | Đạt | Đạt | Đạt |
+
+**Khác**
+
+| Mục | Kết quả |
+|---|---|
+| Tự kiểm tra lõi Windows, x64 và x86 | 44/44 đạt |
+| Kiểm thử lõi Android trên JVM | 12/12 đạt |
+| Bản web: đọc lỗi không ghi đè; tab cũ không ghi đè; tự nạp dữ liệu mới; 200 ký tự chỉ ghi 1 lần | Đạt |
+| Thư viện và hàm mà bản x64, x86 cần đều có trên Windows 7 | Đạt (rà tệp exe) |
+| **Chạy trên máy Windows 7 thật** | **Chưa kiểm thử** |
+| **Chạy bản ARM64** | **Chưa kiểm thử**, mới dựng được |
+| Chụp ảnh trên Note 9 | Chưa thử, để không đụng ảnh riêng của máy; đã thử trên hai máy ảo |

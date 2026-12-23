@@ -1,0 +1,4 @@
+* text=auto
+*.appxbundle binary
+*.apk binary
+Output/SHA256SUMS.txt text eol=lf

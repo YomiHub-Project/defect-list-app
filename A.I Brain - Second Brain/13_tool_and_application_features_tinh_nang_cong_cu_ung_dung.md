@@ -1,5 +1,24 @@
 # 13. Tính năng và thiết lập
 
+Android và Windows có cùng tính năng. Cột "Web" ghi phần khác của bản web.
+
+| Nhóm | Android và Windows | Web |
+|---|---|---|
+| Dự án, khu vực | Thêm, đổi tên, xóa cả hai; không xóa được mục cuối cùng | Chưa đổi tên, xóa dự án |
+| Tìm kiếm | Mã lỗi, nội dung, nhà thầu, ghi chú | Không tìm theo mã |
+| Thanh tiến độ | Tỷ lệ lỗi Đã xử lý hoặc Tái kiểm đạt | Tỷ lệ lỗi có ảnh |
+| Báo cáo | PDF, Excel (.xlsx), HTML, ZIP kèm ảnh, in | HTML, in |
+| Chia sẻ | Android: bảng chia sẻ của máy; Windows: lưu tệp | Tải tệp |
+| Cài Đặt Ứng Dụng | Phiên bản, nơi lưu và dung lượng ảnh, kiểm tra và tải bản cập nhật, mở trang phát hành | Chưa có |
+| Không cần mạng | Có (mạng chỉ dùng khi bấm kiểm tra cập nhật) | Chưa |
+
+- Ảnh: Android chụp hoặc chọn nhiều ảnh; Windows chọn nhiều ảnh hoặc kéo thả. Ảnh tự xoay đúng chiều.
+- Cập nhật: chỉ khi người dùng bấm; chỉ tải tệp của repo này qua HTTPS; sai mã SHA-256 thì xóa tệp.
+- Sao lưu JSON dùng chung giữa ba bản. Trước khi khôi phục, hai bản native tự lưu dữ liệu đang có.
+- Phím tắt Windows: xem menu trong ứng dụng.
+
+# Chi tiết bản web
+
 ## Dự án và khu vực
 
 - Tạo nhiều dự án; mỗi dự án có nhiều khu vực (tầng/phòng). Dự án mới có sẵn "Khu vực chung".
@@ -36,7 +55,7 @@
 - Tải `Defect-list-backup-YYYY-MM-DD.json`, gồm mọi dự án và ảnh.
 - Khôi phục kiểm tra tệp trước, hỏi xác nhận, rồi thay toàn bộ dữ liệu hiện tại.
 
-## Bảng thiết lập trong code
+## Bảng thiết lập trong code của bản web
 
 Người dùng chưa chỉnh được các giá trị này trong app.
 

@@ -1,0 +1,6 @@
+cb561120d5b4ad45ce508eb44b48e674064bec34af2385efc2e79ce0d8e14c77  Yomi-Defect-List-App-0.0.1-portable-arm64.zip
+0821c1c8cde71bd1d3098ec0c59c7921eeaf834ec649f81c9961c4500059d889  Yomi-Defect-List-App-0.0.1-portable-x64.zip
+6cea2a1e30c4b7d9419a86f6f170d16bebb58e74a7cea7f06ac160778d5a3a06  Yomi-Defect-List-App-0.0.1-portable-x86.zip
+eed9b601c060aabae2a0bc14145fad6bd1acefc82d44794d7de757270b7db1c3  Yomi-Defect-List-App-0.0.1-setup.exe
+bbd062b85f0c1e9bc734d19ef38c08df7de88f7659ea654bb47142f3966ba182  Yomi-Defect-List-App-0.0.1-windows.appxbundle
+279f224b15c7217549efeed1252ab5ce56be2871569d709a57d1b9f15ebdb67d  Yomi-Defect-List-App-0.0.1.apk

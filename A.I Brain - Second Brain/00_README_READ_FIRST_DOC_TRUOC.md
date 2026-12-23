@@ -4,7 +4,7 @@ Thư mục này là bộ nhớ chung của dự án **Defect List**, dành cho c
 
 ## Quy tắc bắt buộc
 
-1. **Trước mỗi lần cập nhật repo**, đọc tất cả các tệp 00 đến 15 trong thư mục này.
+1. **Trước mỗi lần cập nhật repo**, đọc tất cả các tệp 00 đến 16 trong thư mục này và `TECHNICAL_UPDATE_NOTES.md` ở thư mục gốc.
 2. **Sau khi thay đổi**, cập nhật các tệp liên quan trong cùng lần đẩy lên GitHub, và thêm một mục vào tệp 12 (nhật ký).
 3. **Đẩy thẳng lên nhánh `main` trên GitHub sau mỗi lần cập nhật**, không cần hỏi lại hay tạo pull request. Chỉ làm khác khi người dùng yêu cầu khác.
 4. Nếu tài liệu khác với code thì code đúng. Sửa lại tài liệu ngay.
@@ -15,7 +15,7 @@ Quy tắc này cũng nằm trong `CLAUDE.md` và `AGENTS.md` ở thư mục gố
 
 ## Tóm tắt dự án
 
-Web app tĩnh tiếng Việt để ghi lỗi khi kiểm tra công trình: nhập lỗi, đính ảnh, tái kiểm, xuất báo cáo. Không có máy chủ. Dữ liệu nằm trong trình duyệt của từng thiết bị.
+**Yomi-Defect List App** ghi lỗi khi kiểm tra công trình: nhập lỗi, đính ảnh, tái kiểm, xuất báo cáo. Có ba bản: Android native (`android/`), Windows native (`windows/`) và web (tệp ở thư mục gốc). Không có máy chủ. Dữ liệu nằm trên từng thiết bị; chuyển giữa các bản bằng tệp sao lưu JSON chung định dạng.
 
 ## Mục lục
 
@@ -36,3 +36,4 @@ Web app tĩnh tiếng Việt để ghi lỗi khi kiểm tra công trình: nhập
 | 13 | Tính năng và thiết lập | Thêm hoặc đổi tính năng |
 | 14 | Tri thức nghiệp vụ | Có thuật ngữ, quyết định mới |
 | 15 | Quy tắc văn phòng | Có quy định mới |
+| 16 | Danh sách phiên bản ứng dụng | **Mỗi lần phát hành** |

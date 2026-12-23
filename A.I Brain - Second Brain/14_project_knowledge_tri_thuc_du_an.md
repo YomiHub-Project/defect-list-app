@@ -22,6 +22,13 @@ Ví dụ nội dung lỗi có trong app: hở len chân tường, bong mép gi�
 - Dữ liệu chỉ nằm trên từng thiết bị, không tự đồng bộ. Chuyển máy bằng sao lưu JSON.
 - Mã lỗi chỉ duy nhất trong một khu vực, nên khi trao đổi cần nêu cả tên khu vực.
 
+## Quyết định ở bản 0.0.1
+
+- Ứng dụng tên **Yomi-Defect List App**, phải native và dùng được khi không có mạng.
+- Chỉ thêm tính năng có ích cho việc ghi lỗi công trình. Không lấy mã từ các dự án đọc truyện, xem phim nêu trong bảng yêu cầu.
+- Chưa làm mã QR: chưa thấy công việc hiện trường nào cần đến.
+- Repo công khai; bản web được giữ lại.
+
 ## Chưa xác định
 
 - Danh sách dự án, công trình và người dùng thực tế.

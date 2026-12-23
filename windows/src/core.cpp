@@ -457,15 +457,20 @@ LoadResult Store::load(State& st, wstring& detail) {
   st = freshState();
   return LoadResult::Corrupt;
 }
+// Antivirus, sync and backup tools can hold a file for a moment.
+static bool moveRetry(const wstring& from, const wstring& to, DWORD flags) {
+  for (int k = 0; !MoveFileExW(from.c_str(), to.c_str(), flags); k++) { DWORD e = GetLastError(); if (k == 9 || (e != ERROR_ACCESS_DENIED && e != ERROR_SHARING_VIOLATION)) { SetLastError(e); return false; } Sleep(40); }
+  return true;
+}
 void Store::save(const State& st) {
   if (readOnly) throw AppError(L"Đang ở chế độ chỉ xem, không ghi dữ liệu.");
   wstring main = joinPath(dir_, L"state.json"), tmp = main + L".tmp", bak = main + L".bak";
   writeFileFlush(tmp, stateJson(st));
   bool ok;
   if (fileExists(main)) {
-    ok = MoveFileExW(main.c_str(), bak.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
-    if (ok && !MoveFileExW(tmp.c_str(), main.c_str(), MOVEFILE_WRITE_THROUGH)) { DWORD e = GetLastError(); MoveFileExW(bak.c_str(), main.c_str(), 0); SetLastError(e); ok = false; }
-  } else ok = MoveFileExW(tmp.c_str(), main.c_str(), MOVEFILE_WRITE_THROUGH) != 0;
+    ok = moveRetry(main, bak, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
+    if (ok && !moveRetry(tmp, main, MOVEFILE_WRITE_THROUGH)) { DWORD e = GetLastError(); moveRetry(bak, main, 0); SetLastError(e); ok = false; }
+  } else ok = moveRetry(tmp, main, MOVEFILE_WRITE_THROUGH);
   if (!ok) throw ioError(L"Không thay được tệp dữ liệu:", main, GetLastError());
   purge();
 }
