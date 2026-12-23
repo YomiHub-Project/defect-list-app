@@ -183,11 +183,8 @@ public class MainActivity extends Activity implements DefectApp.SaveStateListene
         header.setElevation(UiHelper.dp(this, 3));
 
         ImageView mark = new ImageView(this);
-        mark.setBackgroundResource(R.drawable.bg_mark);
-        mark.setImageResource(R.drawable.ic_check);
+        mark.setImageResource(R.mipmap.ic_launcher);
         mark.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int markPad = UiHelper.dp(this, 7);
-        mark.setPadding(markPad, markPad, markPad, markPad);
         LinearLayout.LayoutParams markLp = new LinearLayout.LayoutParams(UiHelper.dp(this, 40), UiHelper.dp(this, 40));
         markLp.rightMargin = UiHelper.dp(this, 11);
         header.addView(mark, markLp);
@@ -709,6 +706,7 @@ public class MainActivity extends Activity implements DefectApp.SaveStateListene
         root.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
+        root.setFocusableInTouchMode(true);   // Android 6 would otherwise focus the text box and scroll
         setContentView(root);
         EdgeToEdgeHelper.apply(this, root, header, scroll);
 
@@ -1384,6 +1382,7 @@ public class MainActivity extends Activity implements DefectApp.SaveStateListene
         num.setTextColor(valueColor);
         num.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
         num.setTypeface(Typeface.DEFAULT_BOLD);
+        num.setGravity(Gravity.CENTER);
         tile.addView(num);
 
         TextView lbl = new TextView(this);

@@ -234,7 +234,7 @@ final class BackupFlow {
                 refresh.run();
                 new AlertDialog.Builder(a)
                         .setTitle("Đã khôi phục")
-                        .setMessage("Đã khôi phục " + r.restoredPhotos + " ảnh.\n\nDữ liệu trước đó được giữ trong tệp "
+                        .setMessage("Đã khôi phục " + r.restoredPhotos + " ảnh.\n\nDữ liệu trước đó được giữ 30 ngày trong tệp "
                                 + r.preRestoreBackupFile.getName() + ". Bấm “Lưu bản cũ” nếu muốn cất tệp này ra ngoài ứng dụng.")
                         .setNeutralButton("Lưu bản cũ", new DialogInterface.OnClickListener() {
                             @Override

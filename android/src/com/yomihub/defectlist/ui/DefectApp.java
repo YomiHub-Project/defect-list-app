@@ -88,6 +88,7 @@ public class DefectApp extends Application {
     public void onCreate() {
         super.onCreate();
         store = new JsonStore(getFilesDir());
+        pruneShared();
         synchronized (ioLock) {
             loadResult = store.load();
         }
@@ -102,6 +103,20 @@ public class DefectApp extends Application {
         } else {
             saveStatus = SAVE_SAVED;
             saveMessage = "✓ Đã lưu trên thiết bị này";
+        }
+    }
+
+    /** Exported files are copies: drop reports after a day and backups after 30 days. */
+    private void pruneShared() {
+        java.io.File[] files = com.yomihub.defectlist.provider.ShareProvider.getShareDir(this).listFiles();
+        if (files == null) {
+            return;
+        }
+        for (java.io.File f : files) {
+            long days = f.getName().startsWith("Defect-list-backup-") ? 30L : 1L;
+            if (System.currentTimeMillis() - f.lastModified() > days * 86400000L) {
+                f.delete();
+            }
         }
     }
 
